@@ -189,6 +189,120 @@ var ART_SIZES = {
   fireTop: [260, 128], policeTop: [260, 128], tree: [160, 160], roof: [240, 200]
 };
 
+// Neue Bilder (Version 2): Tiere, Spielsachen, Drehleiter ohne Leiter, Hochhaus, Hinweis-Pfeil.
+ART.cat =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+  '<path d="M70 80 Q96 74 90 50" fill="none" stroke="#f57c00" stroke-width="8" stroke-linecap="round"/>' +
+  '<ellipse cx="50" cy="74" rx="26" ry="20" fill="#fb8c00"/>' +
+  '<path d="M26 30 L30 8 L44 22 Z M74 30 L70 8 L56 22 Z" fill="#fb8c00"/>' +
+  '<circle cx="50" cy="38" r="24" fill="#fb8c00"/>' +
+  '<path d="M30 26 L32 14 L40 22 Z M70 26 L68 14 L60 22 Z" fill="#ffcc80"/>' +
+  '<circle cx="41" cy="36" r="4" fill="#263238"/><circle cx="59" cy="36" r="4" fill="#263238"/>' +
+  '<path d="M46 45 L54 45 L50 49 Z" fill="#e91e63"/>' +
+  '<g stroke="#5d4037" stroke-width="1.5"><line x1="30" y1="46" x2="42" y2="47"/><line x1="58" y1="47" x2="70" y2="46"/></g>' +
+  '</svg>';
+
+ART.dog =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+  '<ellipse cx="54" cy="74" rx="30" ry="18" fill="#a1887f"/>' +
+  '<path d="M82 66 Q96 56 92 44" fill="none" stroke="#a1887f" stroke-width="7" stroke-linecap="round"/>' +
+  '<circle cx="40" cy="40" r="24" fill="#bcaaa4"/>' +
+  '<ellipse cx="20" cy="40" rx="9" ry="18" fill="#6d4c41"/><ellipse cx="60" cy="40" rx="9" ry="18" fill="#6d4c41"/>' +
+  '<circle cx="32" cy="36" r="4" fill="#263238"/><circle cx="48" cy="36" r="4" fill="#263238"/>' +
+  '<ellipse cx="40" cy="50" rx="7" ry="5" fill="#263238"/>' +
+  '<rect x="30" y="62" width="22" height="6" rx="3" fill="#e53935"/>' +
+  '</svg>';
+
+ART.duck =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+  '<ellipse cx="52" cy="70" rx="34" ry="22" fill="#fdd835"/>' +
+  '<path d="M80 60 L96 52 L88 70 Z" fill="#fdd835"/>' +
+  '<circle cx="36" cy="38" r="20" fill="#fdd835"/>' +
+  '<path d="M14 38 L2 44 L16 48 Z" fill="#fb8c00"/>' +
+  '<circle cx="30" cy="34" r="4" fill="#263238"/>' +
+  '<path d="M44 66 Q58 78 72 64" fill="none" stroke="#f9a825" stroke-width="4"/>' +
+  '</svg>';
+
+ART.teddy =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110">' +
+  '<circle cx="26" cy="18" r="11" fill="#8d6e63"/><circle cx="74" cy="18" r="11" fill="#8d6e63"/>' +
+  '<ellipse cx="50" cy="80" rx="26" ry="26" fill="#8d6e63"/>' +
+  '<ellipse cx="50" cy="84" rx="15" ry="15" fill="#d7ccc8"/>' +
+  '<circle cx="20" cy="70" r="10" fill="#8d6e63"/><circle cx="80" cy="70" r="10" fill="#8d6e63"/>' +
+  '<circle cx="30" cy="102" r="10" fill="#8d6e63"/><circle cx="70" cy="102" r="10" fill="#8d6e63"/>' +
+  '<circle cx="50" cy="36" r="24" fill="#8d6e63"/>' +
+  '<ellipse cx="50" cy="44" rx="11" ry="8" fill="#d7ccc8"/>' +
+  '<circle cx="41" cy="32" r="3.5" fill="#263238"/><circle cx="59" cy="32" r="3.5" fill="#263238"/>' +
+  '<circle cx="50" cy="41" r="3.5" fill="#263238"/>' +
+  '<path d="M38 58 L50 64 L62 58 L62 68 L50 62 L38 68 Z" fill="#e53935"/>' +
+  '</svg>';
+
+ART.ball =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+  '<circle cx="50" cy="50" r="44" fill="#e53935"/>' +
+  '<path d="M6 50 A44 44 0 0 0 94 50 Z" fill="#1e88e5"/>' +
+  '<path d="M6 50 L94 50" stroke="#fff" stroke-width="10"/>' +
+  '<circle cx="50" cy="50" r="10" fill="#fff"/>' +
+  '<ellipse cx="34" cy="26" rx="10" ry="6" fill="#fff" opacity="0.5"/>' +
+  '</svg>';
+
+ART.balloon =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 130">' +
+  '<path d="M40 86 Q34 106 44 126" fill="none" stroke="#546e7a" stroke-width="2.5"/>' +
+  '<ellipse cx="40" cy="44" rx="34" ry="42" fill="#8e24aa"/>' +
+  '<path d="M34 86 L46 86 L40 80 Z" fill="#6a1b9a"/>' +
+  '<ellipse cx="28" cy="28" rx="8" ry="12" fill="#fff" opacity="0.4"/>' +
+  '</svg>';
+
+ART.bike =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 90">' +
+  '<g fill="none" stroke="#263238" stroke-width="6"><circle cx="30" cy="62" r="22"/><circle cx="110" cy="62" r="22"/></g>' +
+  '<g fill="none" stroke="#43a047" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M30 62 L58 30 L98 30 L110 62 M58 30 L70 62 L98 30 M30 62 L70 62"/><path d="M98 30 L94 14 L106 12"/></g>' +
+  '<rect x="48" y="20" width="22" height="7" rx="3" fill="#263238"/>' +
+  '</svg>';
+
+ART.ladderBase =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110">' +
+  '<rect x="10" y="38" width="170" height="48" rx="8" fill="#d62828"/>' +
+  '<rect x="168" y="16" width="74" height="70" rx="12" fill="#d62828"/>' +
+  '<rect x="190" y="6" width="30" height="11" rx="5" fill="#1e88e5"/>' +
+  '<rect x="182" y="24" width="46" height="28" rx="6" fill="#bde0fe" stroke="#8d1c1c" stroke-width="3"/>' +
+  '<rect x="10" y="64" width="232" height="8" fill="#fff"/>' +
+  '<rect x="22" y="44" width="36" height="16" rx="3" fill="#b51f1f"/><rect x="66" y="44" width="36" height="16" rx="3" fill="#b51f1f"/><rect x="110" y="44" width="36" height="16" rx="3" fill="#b51f1f"/>' +
+  '<rect x="22" y="26" width="40" height="14" rx="4" fill="#90a4ae"/>' +
+  '<circle cx="55" cy="88" r="18" fill="#263238"/><circle cx="55" cy="88" r="7" fill="#b0bec5"/>' +
+  '<circle cx="200" cy="88" r="18" fill="#263238"/><circle cx="200" cy="88" r="7" fill="#b0bec5"/>' +
+  '</svg>';
+
+ART.tower =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560">' +
+  '<rect x="10" y="20" width="400" height="540" fill="#ffe0b2" stroke="#d7a86e" stroke-width="5"/>' +
+  '<rect x="0" y="6" width="420" height="22" fill="#8d6e63"/>' +
+  '<rect x="170" y="460" width="80" height="100" rx="6" fill="#8d5a3b"/>' +
+  '</svg>';
+
+ART.window =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+  '<rect x="4" y="4" width="92" height="92" fill="#bde0fe" stroke="#fff" stroke-width="8"/>' +
+  '<rect x="4" y="80" width="92" height="12" fill="#a1887f"/>' +
+  '</svg>';
+
+ART.arrow =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+  '<path d="M10 40 L60 40 L60 18 L94 50 L60 82 L60 60 L10 60 Z" fill="#ffeb3b" stroke="#f57f17" stroke-width="5" stroke-linejoin="round"/>' +
+  '</svg>';
+
+ART.blanket =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60">' +
+  '<path d="M10 50 Q20 10 100 10 Q180 10 190 50 Z" fill="#ffb300"/>' +
+  '<path d="M30 46 L170 46" stroke="#fff" stroke-width="6" stroke-dasharray="14 10"/>' +
+  '</svg>';
+
+ART_SIZES.cat = [200, 200]; ART_SIZES.dog = [200, 200]; ART_SIZES.duck = [200, 200];
+ART_SIZES.teddy = [200, 220]; ART_SIZES.ball = [160, 160]; ART_SIZES.balloon = [120, 196];
+ART_SIZES.bike = [280, 180]; ART_SIZES.ladderBase = [520, 220]; ART_SIZES.tower = [630, 840];
+ART_SIZES.window = [160, 160]; ART_SIZES.arrow = [160, 160]; ART_SIZES.blanket = [300, 90];
+
 // Bilder für Puzzle: Fahrzeug vor Himmel und Straße, damit jedes Teil etwas zeigt.
 function puzzleSvg(key) {
   var inner = ART[key].replace('<svg ', '<svg x="60" y="70" width="480" height="270" ');

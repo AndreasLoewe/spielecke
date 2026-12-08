@@ -1,9 +1,9 @@
 // Offline-Speicher: alle Dateien beim ersten Besuch ablegen, danach aus dem Speicher laden.
 // Nach jeder Änderung an der App VERSION erhöhen, dann holt sich das Tablet die neue Fassung.
-var VERSION = 'spielecke-1';
+var VERSION = 'spielecke-2';
 var FILES = [
   './', 'index.html', 'manifest.webmanifest', 'lib/phaser.min.js',
-  'js/assets.js', 'js/audio.js', 'js/ui.js', 'js/fire.js', 'js/drive.js', 'js/count.js', 'js/puzzle.js', 'js/memory.js', 'js/main.js',
+  'js/assets.js', 'js/audio.js', 'js/ui.js', 'js/fire.js', 'js/drive.js', 'js/count.js', 'js/puzzle.js', 'js/memory.js', 'js/ladder.js', 'js/search.js', 'js/main.js',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'
 ];
 self.addEventListener('install', function (e) {

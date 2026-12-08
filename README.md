@@ -9,6 +9,8 @@ Tablet-App für unseren Sohn (4 Jahre) rund um Feuerwehr und Polizei. Alles geht
 | **Zahlen-Einsatz** | „Lade drei Helme ein!“ Antippen lädt ein (die Zahl wird mitgezählt), im Auto antippen lädt aus. Grüner Haken prüft. Erst bis 3, nach je drei richtigen Runden bis 5, 7 und 10. |
 | **Puzzle** | Teile auf das blasse Bild ziehen, sie rasten ein. Erst 4 Teile, dann 6, dann 9. Vier Bilder im Wechsel. |
 | **Fahrzeug-Memory** | Zwei gleiche Karten finden, jede Karte sagt ihren Namen. Erst 4 Karten, dann 6, dann 8. |
+| **Drehleiter-Rettung** | Ein Tier sitzt im Hochhaus fest. Schritt für Schritt wie bei der Feuerwehr: Drehleiter zum gelben Platz schieben, beide Stützen runter, Leiter aufrichten, ausfahren, Tier antippen (springt in den Korb), Leiter einfahren. Ein gelber Pfeil zeigt immer, was dran ist. Erst 1 Tier, dann 2, dann 3 (dazwischen Stützen hoch und umparken). |
+| **Such-Einsatz** | Wimmelbild: „Wo ist der Teddy?“ oder „Finde drei Hunde!“. Falsch getippt sagt die Stimme, was es ist. Oben steht, was gesucht wird; Antippen der Leiste wiederholt den Auftrag. Wird mit mehr Dingen und mehr Suchaufgaben schwerer. |
 
 Der orange Knopf oben links führt immer zurück zum Startbild.
 
@@ -23,7 +25,7 @@ Der orange Knopf oben links führt immer zurück zum Startbild.
 |---|---|
 | `index.html` | Startseite, lädt Phaser und die Spiele |
 | `js/ui.js` | Knöpfe, Jubel-Bildschirm, Startmenü |
-| `js/fire.js`, `drive.js`, `count.js`, `puzzle.js`, `memory.js` | je ein Spiel |
+| `js/fire.js`, `drive.js`, `count.js`, `puzzle.js`, `memory.js`, `ladder.js`, `search.js` | je ein Spiel |
 | `js/main.js` | Spiel starten, Service Worker anmelden |
 | `sw.js` | Offline-Speicher. **Nach jeder Änderung `VERSION` erhöhen.** |
 
