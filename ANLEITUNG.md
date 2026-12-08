@@ -1,0 +1,32 @@
+# Spielecke – Anleitung
+
+## 1. Online stellen (einmalig)
+
+Die Spielecke liegt als eigenes Repository **spielecke** auf GitHub und wird über **GitHub Pages** kostenlos veröffentlicht. Das Repository enthält nur die Spiele, keine Familiendaten.
+
+1. Auf GitHub das Repository **spielecke** öffnen → **Settings → General** → ganz unten **Change visibility → Public**. (GitHub Pages ist bei privaten Repositories nur mit bezahltem Konto möglich.)
+2. **Settings → Pages** → *Source:* **Deploy from a branch** → *Branch:* **main**, Ordner **/ (root)** → **Save**.
+3. Nach ein bis zwei Minuten läuft die Spielecke unter **https://andreasloewe.github.io/spielecke/**.
+
+## 2. Aufs Tablet holen
+
+1. Die Adresse auf dem Tablet öffnen, am besten mit WLAN. Beim ersten Öffnen speichert das Tablet alle Dateien, danach geht es auch offline.
+2. Zum Startbildschirm hinzufügen:
+   - **iPad (Safari):** Teilen-Knopf → **Zum Home-Bildschirm**.
+   - **Android (Chrome):** Menü ⋮ → **App installieren** oder **Zum Startbildschirm hinzufügen**.
+3. Ab jetzt startet die Spielecke vom Symbol mit dem Feuerwehrauto im Vollbild, quer.
+4. Ton: Lautstärke am Tablet aufdrehen und den Stumm-Schalter prüfen. Beim iPad startet der Ton erst nach dem ersten Antippen.
+
+**Tipp für Kinderhände:** Damit er nicht aus der App herauswischt, hilft am iPad der **Geführte Zugriff** (Einstellungen → Bedienungshilfen → Geführter Zugriff) und bei Android das **Bildschirm anpinnen** (Einstellungen → Sicherheit).
+
+## 3. Sprachansagen
+
+Die Spiele sagen an, was zu tun ist, mit der deutschen Stimme des Tablets. Fehlt die Ansage:
+- **iPad:** Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch, eine Stimme laden.
+- **Android:** Einstellungen → Sprachausgabe (Text-in-Sprache) → Google-Sprachausgabe, Deutsch installieren.
+
+## 4. Änderungen
+
+Neue Fassung: Dateien im Repository **spielecke** ersetzen und in `sw.js` die Zeile `VERSION` hochzählen (z. B. `spielecke-2`). Das Tablet holt sich die neue Fassung beim nächsten Öffnen mit Internet, spätestens beim zweiten Start.
+
+Die Schwierigkeit merkt sich das Tablet. Zurücksetzen: Spielecke-Daten in den Browser-Einstellungen löschen.

@@ -1,0 +1,39 @@
+# Spielecke
+
+Tablet-App für unseren Sohn (4 Jahre) rund um Feuerwehr und Polizei. Alles geht ohne Lesen: große Knöpfe, Tippen und Ziehen, Sprachansagen auf Deutsch.
+
+| Spiel | So geht's |
+|---|---|
+| **Feuer löschen** | Finger aufs Feuer halten, der Schlauch spritzt dorthin. Jede Runde brennt es an mehr Stellen. |
+| **Einsatzfahrt** | Feuerwehr oder Polizei wählen, auf die Straße tippen, das Fahrzeug fährt hin. Blauer Knopf: Blaulicht und Martinshorn, dann fährt es schneller. Ziel ist der leuchtende Einsatzort. |
+| **Zahlen-Einsatz** | „Lade drei Helme ein!“ Antippen lädt ein (die Zahl wird mitgezählt), im Auto antippen lädt aus. Grüner Haken prüft. Erst bis 3, nach je drei richtigen Runden bis 5, 7 und 10. |
+| **Puzzle** | Teile auf das blasse Bild ziehen, sie rasten ein. Erst 4 Teile, dann 6, dann 9. Vier Bilder im Wechsel. |
+| **Fahrzeug-Memory** | Zwei gleiche Karten finden, jede Karte sagt ihren Namen. Erst 4 Karten, dann 6, dann 8. |
+
+Der orange Knopf oben links führt immer zurück zum Startbild.
+
+## Technik
+
+- [Phaser 4](https://phaser.io) (`lib/phaser.min.js`, MIT-Lizenz), sonst reines HTML und JavaScript, kein Build-Werkzeug.
+- Alle Bilder sind SVG im Code (`js/assets.js`), Geräusche werden im Browser erzeugt (`js/audio.js`), Ansagen kommen aus der Sprachausgabe des Tablets. Keine Werbung, keine Daten nach außen.
+- PWA: `manifest.webmanifest` und `sw.js` machen die Seite installierbar (Startbildschirm, Vollbild, quer) und offline nutzbar.
+- Der Fortschritt (Schwierigkeit) liegt im Speicher des Tablets (`localStorage`).
+
+| Datei | Zweck |
+|---|---|
+| `index.html` | Startseite, lädt Phaser und die Spiele |
+| `js/ui.js` | Knöpfe, Jubel-Bildschirm, Startmenü |
+| `js/fire.js`, `drive.js`, `count.js`, `puzzle.js`, `memory.js` | je ein Spiel |
+| `js/main.js` | Spiel starten, Service Worker anmelden |
+| `sw.js` | Offline-Speicher. **Nach jeder Änderung `VERSION` erhöhen.** |
+
+Einrichtung aufs Tablet: [ANLEITUNG.md](ANLEITUNG.md)
+
+## Lokal ausprobieren
+
+```
+cd familienzentrale/spielecke
+python -m http.server 8000
+```
+
+Dann http://localhost:8000 öffnen. (Direkt als Datei geht es nicht, weil der Browser dann keinen Service Worker erlaubt.)
