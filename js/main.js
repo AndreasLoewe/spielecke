@@ -7,7 +7,7 @@ var game = new Phaser.Game({
   backgroundColor: '#64b5f6',
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   input: { activePointers: 2 },
-  scene: [BootScene, MenuScene, FireScene, DriveScene, CountScene, PuzzleScene, MemoryScene]
+  scene: [BootScene, MenuScene, FireScene, DriveScene, CountScene, PuzzleScene, MemoryScene, LadderScene, SearchScene]
 });
 
 // Für die Tests: Zugriff auf das Spiel.

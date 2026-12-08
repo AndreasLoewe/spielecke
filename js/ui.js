@@ -103,7 +103,9 @@ var GAMES = [
   { scene: 'Drive', name: 'Einsatzfahrt', icon: 'police', color: 0x1e88e5 },
   { scene: 'Count', name: 'Zahlen-Einsatz', icon: 'helmet', color: 0xfb8c00 },
   { scene: 'Puzzle', name: 'Puzzle', icon: 'puzzle', color: 0x43a047 },
-  { scene: 'Memory', name: 'Fahrzeug-Memory', icon: 'cards', color: 0x8e24aa }
+  { scene: 'Memory', name: 'Fahrzeug-Memory', icon: 'cards', color: 0x8e24aa },
+  { scene: 'Ladder', name: 'Drehleiter-Rettung', icon: 'ladder', color: 0xc62828 },
+  { scene: 'Search', name: 'Such-Einsatz', icon: 'teddy', color: 0x00897b }
 ];
 
 class MenuScene extends Phaser.Scene {
@@ -111,32 +113,32 @@ class MenuScene extends Phaser.Scene {
   create() {
     var scene = this;
     skyBackground(this, true);
-    var title = bigText(this, W / 2, 92, 'Spielecke', 84, '#ffeb3b');
+    var title = bigText(this, W / 2, 78, 'Spielecke', 76, '#ffeb3b');
     this.tweens.add({ targets: title, angle: { from: -2, to: 2 }, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-    this.add.image(150, H - 120, 'firetruck').setDisplaySize(240, 130);
-    this.add.image(W - 150, H - 112, 'police').setDisplaySize(240, 120).setFlipX(true);
+    this.add.image(120, H - 62, 'firetruck').setDisplaySize(180, 98);
+    this.add.image(W - 120, H - 58, 'police').setDisplaySize(180, 90).setFlipX(true);
 
-    var pos = [[250, 300], [640, 300], [1030, 300], [445, 530], [835, 530]];
+    var pos = [[190, 265], [490, 265], [790, 265], [1090, 265], [340, 490], [640, 490], [940, 490]];
     GAMES.forEach(function (g, i) {
       var x = pos[i][0], y = pos[i][1];
       var c = scene.add.container(x, y);
       var bg = scene.add.graphics();
-      bg.fillStyle(0x000000, 0.2).fillRoundedRect(-150, -92, 300, 196, 34);
-      bg.fillStyle(g.color, 1).fillRoundedRect(-150, -100, 300, 196, 34);
-      bg.lineStyle(6, 0xffffff, 1).strokeRoundedRect(-146, -96, 292, 188, 30);
+      bg.fillStyle(0x000000, 0.2).fillRoundedRect(-135, -92, 270, 190, 30);
+      bg.fillStyle(g.color, 1).fillRoundedRect(-135, -100, 270, 190, 30);
+      bg.lineStyle(6, 0xffffff, 1).strokeRoundedRect(-131, -96, 262, 182, 26);
       c.add(bg);
-      var icon = scene.add.image(0, -22, g.icon);
-      var s = Math.min(170 / icon.width, 110 / icon.height);
+      var icon = scene.add.image(0, -24, g.icon);
+      var s = Math.min(160 / icon.width, 100 / icon.height);
       icon.setScale(s);
       c.add(icon);
-      c.add(scene.add.text(0, 62, g.name, { fontFamily: FONT, fontSize: '30px', color: '#fff', fontStyle: 'bold' }).setOrigin(0.5));
-      c.setSize(300, 196).setInteractive({ useHandCursor: true });
+      c.add(scene.add.text(0, 56, g.name, { fontFamily: FONT, fontSize: '25px', color: '#fff', fontStyle: 'bold' }).setOrigin(0.5));
+      c.setSize(270, 190).setInteractive({ useHandCursor: true });
       c.on('pointerdown', function () {
         Sound.unlock(); Sound.tap();
         Voice.say(g.name);
         scene.tweens.add({ targets: c, scale: 0.9, duration: 90, yoyo: true, onComplete: function () { scene.scene.start(g.scene); } });
       });
-      scene.tweens.add({ targets: icon, y: -30, duration: 900 + i * 120, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      scene.tweens.add({ targets: icon, y: -32, duration: 900 + i * 120, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     });
 
     // Vollbild-Knopf (nur wenn nicht schon als App vom Startbildschirm gestartet).
