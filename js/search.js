@@ -120,7 +120,7 @@ class SearchScene extends Phaser.Scene {
 
   sayTask() {
     var t = this.target;
-    if (this.need === 1) Voice.say('Polizei-Suche! Wo ist ' + t.one + '? Tipp drauf, wenn du es findest.'.replace('es', t.one.indexOf('die ') === 0 ? 'sie' : t.one.indexOf('den ') === 0 ? 'ihn' : 'es'));
+    if (this.need === 1) Voice.say('Polizei-Suche! Wo ist ' + t.one.replace(/^den /, 'der ') + '? Tipp drauf, wenn du es findest.'.replace('es', t.one.indexOf('die ') === 0 ? 'sie' : t.one.indexOf('den ') === 0 ? 'ihn' : 'es'));
     else Voice.say('Polizei-Suche! Finde ' + ZAHLWORT[this.need] + ' ' + t.many + '!');
   }
 

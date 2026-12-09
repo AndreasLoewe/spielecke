@@ -6,9 +6,9 @@ var TOWER_COLS = [880, 1010, 1140];
 var TOWER_ROWS = [210, 330, 450];
 var LADDER_MIN = 200, LADDER_MAX = 800;
 var RESCUE_ANIMALS = [
-  { key: 'cat', name: 'die Katze', w: 70, h: 70 },
-  { key: 'dog', name: 'den Hund', w: 70, h: 70 },
-  { key: 'duck', name: 'die Ente', w: 66, h: 66 }
+  { key: 'cat', name: 'die Katze', nom: 'die Katze', w: 70, h: 70 },
+  { key: 'dog', name: 'den Hund', nom: 'der Hund', w: 70, h: 70 },
+  { key: 'duck', name: 'die Ente', nom: 'die Ente', w: 66, h: 66 }
 ];
 var LADDER_TRUCK = { w: 360, h: 152, pivotDx: -122, pivotDy: -111 };
 
@@ -105,7 +105,7 @@ class LadderScene extends Phaser.Scene {
     if (st === 'drive') {
       this.marker.x = this.standX();
       Voice.say(this.jobIndex === 0 && this.saved.length === 0
-        ? 'Hilfe! ' + cap(name) + ' sitzt oben im Haus fest. Schieb die Drehleiter zum gelben Platz!'
+        ? 'Hilfe! ' + cap(j.a.nom) + ' sitzt oben im Haus fest. Schieb die Drehleiter zum gelben Platz!'
         : 'Jetzt fahr zum nächsten gelben Platz!');
     } else if (st === 'legsDown') {
       Voice.say('Gut geparkt! Jetzt die Stützen runter. Tippe auf beide Stützen.');
@@ -240,7 +240,7 @@ class LadderScene extends Phaser.Scene {
         scene.icons[scene.jobIndex].setAlpha(1);
         scene.tweens.add({ targets: scene.icons[scene.jobIndex], scale: scene.icons[scene.jobIndex].scale * 1.4, duration: 200, yoyo: true });
         Sound.pop();
-        Voice.say(cap(j.a.name) + ' ist gerettet!');
+        Voice.say(cap(j.a.nom) + ' ist gerettet!');
         scene.jobIndex++;
         scene.busy = false;
         if (scene.jobIndex >= scene.jobs.length) {

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Spielecke – Ansagen einsprechen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1565c0">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #e3f2fd; color: #0d1b2a; }
+  header { background: #1565c0; color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 5; }
+  header h1 { margin: 0; font-size: 20px; }
+  header .stand { font-size: 14px; opacity: .9; margin-top: 4px; }
+  main { max-width: 720px; margin: 0 auto; padding: 12px; }
+  .karte { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.08); margin-bottom: 14px; }
+  .gruppe-name { font-size: 13px; color: #1565c0; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .satz { font-size: 24px; line-height: 1.3; margin: 8px 0 14px; min-height: 2.6em; }
+  .knoepfe { display: flex; gap: 8px; flex-wrap: wrap; }
+  button { font: inherit; font-size: 17px; border: 0; border-radius: 12px; padding: 12px 16px; background: #e3f2fd; color: #0d47a1; cursor: pointer; }
+  button:disabled { opacity: .4; }
+  button.rec { background: #e53935; color: #fff; flex: 1 1 100%; font-size: 20px; padding: 16px; }
+  button.rec.laeuft { background: #b71c1c; animation: puls 1s infinite; }
+  button.haupt { background: #1565c0; color: #fff; }
+  @keyframes puls { 50% { opacity: .75; } }
+  .status { font-size: 14px; color: #555; margin-top: 10px; min-height: 1.2em; }
+  details { background: #fff; border-radius: 12px; margin-bottom: 8px; }
+  summary { padding: 12px 14px; font-weight: 600; cursor: pointer; }
+  ul { list-style: none; margin: 0; padding: 0 6px 8px; }
+  li { padding: 8px; border-top: 1px solid #eef; display: flex; gap: 8px; align-items: flex-start; cursor: pointer; font-size: 15px; }
+  li .m { width: 22px; flex: none; text-align: center; }
+  li.aktiv { background: #fff8e1; }
+  .hinweis { font-size: 14px; line-height: 1.45; color: #333; }
+  .hinweis ol { padding-left: 20px; margin: 6px 0; }
+  label { font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ansagen einsprechen</h1>
+  <div class="stand" id="stand">Lade …</div>
+</header>
+<main>
+  <div class="karte">
+    <div class="gruppe-name" id="gruppe"></div>
+    <div class="satz" id="satz"></div>
+    <div class="knoepfe">
+      <button class="rec" id="rec">● Aufnehmen</button>
+      <button id="zurueck">◀ Zurück</button>
+      <button id="hoeren" disabled>▶ Anhören</button>
+      <button id="loeschen" disabled>Löschen</button>
+      <button id="weiter">Weiter ▶</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="karte">
+    <div class="knoepfe">
+      <button class="haupt" id="zip" disabled>Neue Aufnahmen als ZIP herunterladen</button>
+    </div>
+    <div class="status" id="zipstatus"></div>
+    <p><label><input type="checkbox" id="nurOffen"> „Weiter“ springt zum nächsten Satz ohne Aufnahme</label></p>
+  </div>
+
+  <div id="liste"></div>
+
+  <div class="karte hinweis">
+    <b>So geht’s</b>
+    <ol>
+      <li>Satz lesen, <b>Aufnehmen</b> tippen, sprechen, nochmal tippen. Mit <b>Anhören</b> prüfen, sonst einfach neu aufnehmen.</li>
+      <li>Die Aufnahmen bleiben auf diesem Handy gespeichert, du kannst jederzeit weitermachen.</li>
+      <li>Am Ende <b>ZIP herunterladen</b> und den Inhalt (Ordner <code>stimme</code>) im Repository <b>spielecke</b> hochladen, oder die ZIP-Datei Claude geben.</li>
+      <li>Sätze ohne Aufnahme spricht weiter die Tablet-Stimme.</li>
+    </ol>
+    ✓ = schon im Spiel &nbsp; ● = neu auf diesem Handy
+  </div>
+</main>
+<script src="js/audio.js"></script>
+<script src="js/saetze.js"></script>
+<script>
+// Format der Aufnahmen: 'original' (so wie das Handy aufnimmt) oder 'wav' (spielt überall, Stille wird abgeschnitten).
+var FORMAT = 'original';
+
+var alle = [];
+SAETZE.forEach(function (g) { g.saetze.forEach(function (t) { alle.push({ gruppe: g.name, text: t, key: Clips.key(t) }); }); });
+var imSpiel = {}, neu = {}, pos = 0;
+
+// ---------- Speicher auf dem Handy (IndexedDB) ----------
+var db = new Promise(function (ok, fail) {
+  var r = indexedDB.open('spielecke-aufnahmen', 1);
+  r.onupgradeneeded = function () { r.result.createObjectStore('clips'); };
+  r.onsuccess = function () { ok(r.result); };
+  r.onerror = function () { fail(r.error); };
+});
+function speicher(modus, fn) {
+  return db.then(function (d) {
+    return new Promise(function (ok, fail) {
+      var tx = d.transaction('clips', modus), st = tx.objectStore('clips'), res = fn(st);
+      tx.oncomplete = function () { ok(res && res.result); };
+      tx.onerror = function () { fail(tx.error); };
+    });
+  });
+}
+function alleLaden() {
+  return db.then(function (d) {
+    return new Promise(function (ok) {
+      var out = {}, c = d.transaction('clips').objectStore('clips').openCursor();
+      c.onsuccess = function () { var cur = c.result; if (!cur) return ok(out); out[cur.key] = cur.value; cur.continue(); };
+    });
+  });
+}
+
+// ---------- Anzeige ----------
+var $ = function (id) { return document.getElementById(id); };
+function zeige() {
+  var s = alle[pos];
+  $('gruppe').textContent = s.gruppe + ' · Satz ' + (pos + 1) + ' von ' + alle.length;
+  $('satz').textContent = s.text;
+  var hat = neu[s.key] || imSpiel[s.key];
+  $('hoeren').disabled = !hat;
+  $('loeschen').disabled = !neu[s.key];
+  $('status').textContent = neu[s.key] ? '● Neu aufgenommen (noch nicht im Spiel)' : imSpiel[s.key] ? '✓ Schon im Spiel' : 'Noch keine Aufnahme';
+  var nNeu = Object.keys(neu).length, nSpiel = alle.filter(function (x) { return imSpiel[x.key]; }).length;
+  var fertig = alle.filter(function (x) { return neu[x.key] || imSpiel[x.key]; }).length;
+  $('stand').textContent = fertig + ' von ' + alle.length + ' Sätzen haben eine Aufnahme (' + nSpiel + ' im Spiel, ' + nNeu + ' neu)';
+  $('zip').disabled = nNeu === 0;
+  document.querySelectorAll('#liste li').forEach(function (li) {
+    var k = li.dataset.key;
+    li.querySelector('.m').textContent = neu[k] ? '●' : imSpiel[k] ? '✓' : '';
+    li.classList.toggle('aktiv', +li.dataset.i === pos);
+  });
+}
+function listeBauen() {
+  var html = '';
+  SAETZE.forEach(function (g) {
+    html += '<details><summary>' + g.name + ' (' + g.saetze.length + ')</summary><ul>';
+    g.saetze.forEach(function (t) {
+      var i = alle.findIndex(function (x) { return x.text === t && x.gruppe === g.name; });
+      html += '<li data-i="' + i + '" data-key="' + alle[i].key + '"><span class="m"></span><span></span></li>';
+    });
+    html += '</ul></details>';
+  });
+  $('liste').innerHTML = html;
+  document.querySelectorAll('#liste li').forEach(function (li) {
+    li.lastChild.textContent = alle[+li.dataset.i].text;
+    li.onclick = function () { pos = +li.dataset.i; zeige(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  });
+}
+
+// ---------- Aufnehmen ----------
+var rec = null, stuecke = [], strom = null;
+function mimeWahl() {
+  var arten = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
+  if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+  return arten.filter(function (a) { return MediaRecorder.isTypeSupported(a); })[0] || '';
+}
+function endung(typ) {
+  if (/wav/.test(typ)) return 'wav';
+  if (/mp4|aac|m4a/.test(typ)) return 'm4a';
+  if (/ogg/.test(typ)) return 'ogg';
+  return 'webm';
+}
+$('rec').onclick = function () {
+  if (rec) { rec.stop(); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) { $('status').textContent = 'Dieser Browser kann nicht aufnehmen.'; return; }
+  Sound.unlock();
+  var s = alle[pos];
+  navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (st) {
+    strom = st; stuecke = [];
+    var m = mimeWahl();
+    rec = m ? new MediaRecorder(st, { mimeType: m }) : new MediaRecorder(st);
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) stuecke.push(e.data); };
+    rec.onstop = function () {
+      strom.getTracks().forEach(function (t) { t.stop(); });
+      var blob = new Blob(stuecke, { type: rec.mimeType || m || 'audio/webm' });
+      rec = null;
+      $('rec').classList.remove('laeuft'); $('rec').textContent = '● Aufnehmen';
+      (FORMAT === 'wav' ? alsWav(blob) : Promise.resolve(blob)).then(function (b) {
+        return speicher('readwrite', function (o) { return o.put(b, s.key); }).then(function () {
+          neu[s.key] = b; zeige(); abspielen(b);
+        });
+      }).catch(function (e) { $('status').textContent = 'Fehler beim Speichern: ' + e; });
+    };
+    rec.start();
+    $('rec').classList.add('laeuft'); $('rec').textContent = '■ Stopp';
+    $('status').textContent = 'Aufnahme läuft …';
+  }).catch(function () { $('status').textContent = 'Kein Zugriff aufs Mikrofon. Bitte in den Browser-Einstellungen erlauben.'; });
+};
+
+// ---------- Abspielen ----------
+function abspielen(blob) {
+  var c = Sound.context(); if (!c) return;
+  blob.arrayBuffer().then(function (ab) { return c.decodeAudioData(ab); }).then(function (buf) {
+    var src = c.createBufferSource(); src.buffer = buf; src.connect(c.destination); src.start();
+  }).catch(function () { $('status').textContent = 'Diese Aufnahme kann der Browser nicht abspielen.'; });
+}
+$('hoeren').onclick = function () {
+  Sound.unlock();
+  var k = alle[pos].key;
+  if (neu[k]) return abspielen(neu[k]);
+  if (imSpiel[k]) fetch('stimme/' + imSpiel[k]).then(function (r) { return r.blob(); }).then(abspielen);
+};
+$('loeschen').onclick = function () {
+  var k = alle[pos].key;
+  speicher('readwrite', function (o) { return o.delete(k); }).then(function () { delete neu[k]; zeige(); });
+};
+$('weiter').onclick = function () {
+  var n = pos;
+  do { n = (n + 1) % alle.length; } while ($('nurOffen').checked && n !== pos && (neu[alle[n].key] || imSpiel[alle[n].key]));
+  pos = n; zeige();
+};
+$('zurueck').onclick = function () { pos = (pos - 1 + alle.length) % alle.length; zeige(); };
+
+// ---------- WAV (mono, 22 kHz, Stille am Anfang und Ende abgeschnitten) ----------
+function alsWav(blob) {
+  var c = Sound.context();
+  return blob.arrayBuffer().then(function (ab) { return c.decodeAudioData(ab); }).then(function (buf) {
+    var rate = 22050, len = Math.ceil(buf.duration * rate);
+    var off = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, len, rate);
+    var s = off.createBufferSource(); s.buffer = buf; s.connect(off.destination); s.start();
+    return off.startRendering();
+  }).then(function (r) {
+    var d = r.getChannelData(0), max = 0, i;
+    for (i = 0; i < d.length; i++) max = Math.max(max, Math.abs(d[i]));
+    var schwelle = Math.max(0.02, max * 0.06), a = 0, e = d.length - 1;
+    while (a < e && Math.abs(d[a]) < schwelle) a++;
+    while (e > a && Math.abs(d[e]) < schwelle) e--;
+    a = Math.max(0, a - 2205); e = Math.min(d.length - 1, e + 4410);   // 0,1 s davor, 0,2 s danach
+    var teil = d.subarray(a, e + 1), gain = max > 0 ? Math.min(0.9 / max, 4) : 1;
+    var out = new DataView(new ArrayBuffer(44 + teil.length * 2));
+    function str(o, t) { for (var j = 0; j < t.length; j++) out.setUint8(o + j, t.charCodeAt(j)); }
+    str(0, 'RIFF'); out.setUint32(4, 36 + teil.length * 2, true); str(8, 'WAVE'); str(12, 'fmt ');
+    out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+    out.setUint32(24, 22050, true); out.setUint32(28, 44100, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true);
+    str(36, 'data'); out.setUint32(40, teil.length * 2, true);
+    for (i = 0; i < teil.length; i++) out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, teil[i] * gain)) * 0x7fff, true);
+    return new Blob([out.buffer], { type: 'audio/wav' });
+  });
+}
+
+// ---------- ZIP (ohne Kompression, braucht keine Bibliothek) ----------
+var CRC = (function () { var t = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u) { var c = 0xffffffff; for (var i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+function zip(dateien) {   // dateien: [{name, daten: Uint8Array}]
+  var teile = [], zentral = [], ofs = 0, enc = new TextEncoder();
+  dateien.forEach(function (f) {
+    var n = enc.encode(f.name), crc = crc32(f.daten), h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true);
+    h.setUint32(14, crc, true); h.setUint32(18, f.daten.length, true); h.setUint32(22, f.daten.length, true); h.setUint16(26, n.length, true);
+    teile.push(h.buffer, n, f.daten);
+    var z = new DataView(new ArrayBuffer(46));
+    z.setUint32(0, 0x02014b50, true); z.setUint16(4, 20, true); z.setUint16(6, 20, true); z.setUint16(8, 0x0800, true);
+    z.setUint32(16, crc, true); z.setUint32(20, f.daten.length, true); z.setUint32(24, f.daten.length, true); z.setUint16(28, n.length, true);
+    z.setUint32(42, ofs, true);
+    zentral.push(z.buffer, n);
+    ofs += 30 + n.length + f.daten.length;
+  });
+  var groesse = zentral.reduce(function (s, b) { return s + b.byteLength; }, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, dateien.length, true); e.setUint16(10, dateien.length, true);
+  e.setUint32(12, groesse, true); e.setUint32(16, ofs, true);
+  return new Blob(teile.concat(zentral, [e.buffer]), { type: 'application/zip' });
+}
+$('zip').onclick = function () {
+  var keys = Object.keys(neu), liste = Object.assign({}, imSpiel), dateien = [];
+  Promise.all(keys.map(function (k) {
+    var name = k + '.' + endung(neu[k].type);
+    liste[k] = name;
+    return neu[k].arrayBuffer().then(function (ab) { dateien.push({ name: 'stimme/' + name, daten: new Uint8Array(ab) }); });
+  })).then(function () {
+    // Alte Datei mit anderer Endung nicht mehr verwenden: die Liste zeigt auf die neue.
+    var sortiert = {}; Object.keys(liste).sort().forEach(function (k) { sortiert[k] = liste[k]; });
+    dateien.push({ name: 'stimme/index.json', daten: new TextEncoder().encode(JSON.stringify({ dateien: sortiert }, null, 1) + '\n') });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(zip(dateien));
+    a.download = 'spielecke-stimme-' + new Date().toISOString().slice(0, 10) + '.zip';
+    document.body.appendChild(a); a.click(); a.remove();
+    $('zipstatus').textContent = keys.length + ' Aufnahmen in der ZIP-Datei. Nach dem Hochladen sind sie im Spiel.';
+  });
+};
+
+// ---------- Start ----------
+listeBauen();
+fetch('stimme/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+  .then(function (j) { imSpiel = (j && j.dateien) || {}; return alleLaden(); })
+  .then(function (n) {
+    neu = n || {};
+    // Schon hochgeladene Aufnahmen (gleiche Datei im Spiel) nicht mehr als neu führen.
+    return Promise.all(Object.keys(neu).filter(function (k) { return imSpiel[k] === k + '.' + endung(neu[k].type); }).map(function (k) {
+      return fetch('stimme/' + imSpiel[k]).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
+        if (b && b.size === neu[k].size) { delete neu[k]; return speicher('readwrite', function (o) { return o.delete(k); }); }
+      }).catch(function () {});
+    }));
+  })
+  .then(function () { zeige(); })
+  .catch(function () { zeige(); });
+</script>
+</body>
+</html>

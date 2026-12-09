@@ -37,6 +37,8 @@ var Sound = (function () {
 
   return {
     unlock: function () { ac(); },
+    context: function () { return ac(); },
+    isMuted: function () { return muted; },
     tap: function () { tone(660, 0, 0.12, 'triangle', 0.3); },
     pop: function () { tone(520, 0, 0.1, 'square', 0.15); tone(880, 0.06, 0.15, 'triangle', 0.25); },
     wrong: function () { tone(300, 0, 0.25, 'triangle', 0.3); tone(240, 0.2, 0.35, 'triangle', 0.3); },
@@ -74,13 +76,48 @@ var Sound = (function () {
       try { hissNodes.s.stop(); } catch (e) {}
       hissNodes = null;
     },
-    stopAll: function () { this.sirenStop(); this.hissStop(); if (window.speechSynthesis) speechSynthesis.cancel(); }
+    stopAll: function () { this.sirenStop(); this.hissStop(); Voice.stop(); }
   };
 })();
 
-// Sprachansagen über die eingebaute Sprachausgabe des Tablets (Deutsch).
+// Sprachansagen: zuerst eigene Aufnahmen (Clips), sonst die eingebaute Sprachausgabe des Tablets.
+// Voice.say('Satz') oder Voice.say(['Baustein 1', 'Baustein 2']): Bausteine werden nacheinander
+// abgespielt, wenn es für alle eine Aufnahme gibt; sonst spricht die Tablet-Stimme den ganzen Satz.
+var Clips = (function () {
+  var cache = {};        // Schlüssel -> AudioBuffer oder null
+  var loader = null;     // function(schluessel) -> Promise<ArrayBuffer|null>, setzt der Speicher
+  function key(text) {
+    return String(text).toLowerCase().replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  return {
+    key: key,
+    setLoader: function (fn) { loader = fn; cache = {}; },
+    forget: function (k) { delete cache[k]; },
+    // Sofortige Antwort ohne Warten: AudioBuffer, null (keine Aufnahme) oder undefined (noch unbekannt).
+    peek: function (text) {
+      if (!loader) return null;
+      var k = key(text);
+      return k in cache ? cache[k] : undefined;
+    },
+    // Liefert ein AudioBuffer oder null (keine Aufnahme vorhanden).
+    get: function (text) {
+      var k = key(text);
+      if (k in cache) return Promise.resolve(cache[k]);
+      var c = Sound.context();
+      if (!loader || !c) return Promise.resolve(null);
+      return Promise.resolve(loader(k)).then(function (data) {
+        if (!data) return null;
+        return new Promise(function (ok) {
+          c.decodeAudioData(data.slice(0), ok, function () { ok(null); });
+        });
+      }).catch(function () { return null; }).then(function (buf) { cache[k] = buf || null; return cache[k]; });
+    }
+  };
+})();
+
 var Voice = (function () {
-  var voice = null;
+  var voice = null, token = 0, playing = [];
   function pick() {
     if (!window.speechSynthesis) return;
     var vs = speechSynthesis.getVoices();
@@ -91,17 +128,54 @@ var Voice = (function () {
     pick();
     speechSynthesis.onvoiceschanged = pick;
   }
+  function speak(text) {
+    if (!window.speechSynthesis) return;
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'de-DE';
+    if (voice) u.voice = voice;
+    u.rate = 0.95;
+    u.pitch = 1.1;
+    speechSynthesis.speak(u);
+  }
+  function stop() {
+    token++;
+    playing.forEach(function (s) { try { s.stop(); } catch (e) {} });
+    playing = [];
+    if (window.speechSynthesis) speechSynthesis.cancel();
+  }
+  function play(bufs) {
+    var c = Sound.context(); if (!c) return;
+    var t = c.currentTime + 0.02;
+    bufs.forEach(function (b) {
+      var s = c.createBufferSource();
+      s.buffer = b;
+      s.connect(c.destination);
+      s.start(t);
+      t += b.duration + 0.05;
+      playing.push(s);
+    });
+  }
   return {
-    say: function (text, interrupt) {
-      if (!window.speechSynthesis) return;
-      if (interrupt !== false) speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'de-DE';
-      if (voice) u.voice = voice;
-      u.rate = 0.95;
-      u.pitch = 1.1;
-      speechSynthesis.speak(u);
-    }
+    say: function (parts, interrupt) {
+      if (!Array.isArray(parts)) parts = [parts];
+      parts = parts.filter(function (p) { return p; });
+      var text = parts.join(' ');
+      if (interrupt !== false) stop();
+      var my = ++token;
+      // Alles schon bekannt: sofort reagieren (wichtig fürs iPad, das Sprache nur direkt nach dem Tippen erlaubt).
+      var known = parts.map(function (p) { return Clips.peek(p); });
+      if (known.every(function (b) { return b !== undefined; })) {
+        if (Sound.isMuted()) return;
+        if (known.every(function (b) { return b; })) play(known); else speak(text);
+        return;
+      }
+      Promise.all(parts.map(function (p) { return Clips.get(p); })).then(function (bufs) {
+        if (my !== token || Sound.isMuted()) return;
+        if (bufs.every(function (b) { return b; })) play(bufs);
+        else speak(text);
+      });
+    },
+    stop: stop
   };
 })();
 

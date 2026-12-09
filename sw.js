@@ -1,9 +1,9 @@
 // Offline-Speicher: alle Dateien beim ersten Besuch ablegen, danach aus dem Speicher laden.
 // Nach jeder Änderung an der App VERSION erhöhen, dann holt sich das Tablet die neue Fassung.
-var VERSION = 'spielecke-2';
+var VERSION = 'spielecke-3';
 var FILES = [
   './', 'index.html', 'manifest.webmanifest', 'lib/phaser.min.js',
-  'js/assets.js', 'js/audio.js', 'js/ui.js', 'js/fire.js', 'js/drive.js', 'js/count.js', 'js/puzzle.js', 'js/memory.js', 'js/ladder.js', 'js/search.js', 'js/main.js',
+  'js/assets.js', 'js/audio.js', 'js/stimme.js', 'js/ui.js', 'js/fire.js', 'js/drive.js', 'js/count.js', 'js/puzzle.js', 'js/memory.js', 'js/ladder.js', 'js/search.js', 'js/main.js',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'
 ];
 self.addEventListener('install', function (e) {
@@ -11,10 +11,25 @@ self.addEventListener('install', function (e) {
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== VERSION; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return k !== VERSION && k.indexOf('-stimme') === -1; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
+  var url = new URL(e.request.url);
+  // Eigene Aufnahmen: Liste immer frisch aus dem Netz (offline aus dem Speicher), Tondateien einmal holen und behalten.
+  if (url.pathname.indexOf('/stimme/') !== -1) {
+    var liste = url.pathname.slice(-11) === '/index.json';
+    e.respondWith(caches.open(VERSION + '-stimme').then(function (c) {
+      return c.match(e.request, { ignoreSearch: true }).then(function (hit) {
+        if (hit && !liste) return hit;
+        return fetch(e.request).then(function (r) {
+          if (r.ok) c.put(e.request, r.clone());
+          return r;
+        }).catch(function () { return hit; });
+      });
+    }));
+    return;
+  }
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (hit) { return hit || fetch(e.request); }));
 });
