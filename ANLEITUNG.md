@@ -21,9 +21,19 @@ Die Spielecke liegt als eigenes Repository **spielecke** auf GitHub und wird üb
 
 ## 3. Sprachansagen
 
-Die Spiele sagen an, was zu tun ist, mit der deutschen Stimme des Tablets. Fehlt die Ansage:
+Die Spiele sagen an, was zu tun ist. Gibt es für einen Satz eine eigene Aufnahme (Ordner `stimme/`), wird sie abgespielt, sonst spricht die deutsche Stimme des Tablets. Fehlt die Tablet-Stimme:
 - **iPad:** Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch, eine Stimme laden.
 - **Android:** Einstellungen → Sprachausgabe (Text-in-Sprache) → Google-Sprachausgabe, Deutsch installieren.
+
+### Ansagen selbst einsprechen
+
+1. Am Handy **https://andreasloewe.github.io/spielecke/aufnahme.html** öffnen (nicht verlinkt, damit der Kleine nicht hinkommt) und das Mikrofon erlauben.
+2. Satz für Satz: **Aufnehmen** tippen, sprechen, nochmal tippen, mit **Anhören** prüfen. Die Aufnahmen bleiben auf dem Handy gespeichert, man kann jederzeit weitermachen. Mit dem Häkchen „Weiter springt zum nächsten Satz ohne Aufnahme“ geht es schneller.
+3. **ZIP herunterladen** tippen. Die ZIP enthält den Ordner `stimme` mit den neuen Aufnahmen und der aktualisierten Liste `index.json`.
+4. Hochladen: ZIP entpacken und auf GitHub im Repository **spielecke** → **Add file → Upload files** den Ordner `stimme` hineinziehen → **Commit changes**. Oder die ZIP-Datei Claude geben.
+5. Nach ein bis zwei Minuten sind die Aufnahmen im Spiel. Das Tablet holt sie beim nächsten Öffnen mit Internet und hat sie danach auch offline. `VERSION` in `sw.js` muss dafür nicht geändert werden.
+
+Die Liste aller Sätze steht in `js/saetze.js`. Kommt im Spiel eine neue Ansage dazu, dort ergänzen, sonst taucht sie auf der Aufnahmeseite nicht auf.
 
 ## 4. Änderungen
 

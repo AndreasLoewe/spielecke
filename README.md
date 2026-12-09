@@ -17,7 +17,7 @@ Der orange Knopf oben links führt immer zurück zum Startbild.
 ## Technik
 
 - [Phaser 4](https://phaser.io) (`lib/phaser.min.js`, MIT-Lizenz), sonst reines HTML und JavaScript, kein Build-Werkzeug.
-- Alle Bilder sind SVG im Code (`js/assets.js`), Geräusche werden im Browser erzeugt (`js/audio.js`), Ansagen kommen aus der Sprachausgabe des Tablets. Keine Werbung, keine Daten nach außen.
+- Alle Bilder sind SVG im Code (`js/assets.js`), Geräusche werden im Browser erzeugt (`js/audio.js`), Ansagen kommen aus eigenen Aufnahmen (`stimme/`, eingesprochen über `aufnahme.html`) oder, wo keine Aufnahme da ist, aus der Sprachausgabe des Tablets. Keine Werbung, keine Daten nach außen.
 - PWA: `manifest.webmanifest` und `sw.js` machen die Seite installierbar (Startbildschirm, Vollbild, quer) und offline nutzbar.
 - Der Fortschritt (Schwierigkeit) liegt im Speicher des Tablets (`localStorage`).
 
