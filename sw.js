@@ -1,6 +1,6 @@
 // Offline-Speicher: alle Dateien beim ersten Besuch ablegen, danach aus dem Speicher laden.
 // Nach jeder Änderung an der App VERSION erhöhen, dann holt sich das Tablet die neue Fassung.
-var VERSION = 'spielecke-4';
+var VERSION = 'spielecke-5';
 var FILES = [
   './', 'index.html', 'manifest.webmanifest', 'lib/phaser.min.js',
   'js/assets.js', 'js/assets2.js', 'js/audio.js', 'js/stimme.js', 'js/ui.js', 'js/fire.js', 'js/drive.js', 'js/count.js', 'js/puzzle.js', 'js/memory.js', 'js/ladder.js', 'js/search.js', 'js/sort.js', 'js/geschichten-liste.js', 'js/geschichten.js', 'js/main.js',

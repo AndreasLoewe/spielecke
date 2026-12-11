@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Spielecke – Geschichten-Editor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1565c0">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #eceff1; color: #102a43; font-size: 15px; }
+  header { background: #1565c0; color: #fff; padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; position: sticky; top: 0; z-index: 10; }
+  header h1 { font-size: 18px; margin: 0 8px 0 0; }
+  header select, header input { font: inherit; padding: 6px 8px; border-radius: 8px; border: 0; width: auto; max-width: 260px; }
+  header .stand { font-size: 13px; opacity: .85; margin-left: auto; }
+  button { font: inherit; border: 0; border-radius: 8px; padding: 7px 11px; background: #e3f2fd; color: #0d47a1; cursor: pointer; }
+  button.haupt { background: #43a047; color: #fff; }
+  button.weg { background: #ffebee; color: #b71c1c; }
+  button.an { background: #ffca28; color: #3e2723; }
+  button:disabled { opacity: .4; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 10px; padding: 10px; }
+  @media (max-width: 1000px) { .wrap { grid-template-columns: 1fr; } }
+  #buehne { width: 100%; aspect-ratio: 16 / 9; background: #90caf9; border-radius: 10px; overflow: hidden; }
+  .seiten { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+  .seiten button.nr { min-width: 40px; }
+  .seiten button.nr.aktiv { background: #1565c0; color: #fff; }
+  .panel { background: #fff; border-radius: 10px; padding: 10px 12px; }
+  .panel h2 { font-size: 15px; margin: 14px 0 6px; color: #1565c0; text-transform: uppercase; letter-spacing: .04em; }
+  .panel h2:first-child { margin-top: 0; }
+  label { display: block; font-size: 13px; color: #486581; margin: 6px 0 2px; }
+  input[type=text], input[type=number], textarea, select { width: 100%; font: inherit; padding: 6px 8px; border: 1px solid #bcccdc; border-radius: 8px; background: #fff; }
+  textarea { min-height: 58px; resize: vertical; }
+  .zeile { display: flex; gap: 6px; align-items: center; }
+  .zeile > * { flex: 1; }
+  .zeile > button, .zeile > .klein { flex: none; }
+  .liste { display: flex; flex-direction: column; gap: 4px; }
+  .eintrag { display: flex; gap: 6px; align-items: center; padding: 6px 8px; border-radius: 8px; background: #f0f4f8; cursor: pointer; }
+  .eintrag.aktiv { background: #fff3c4; outline: 2px solid #f0b429; }
+  .eintrag span { flex: 1; }
+  .box { border: 1px solid #d9e2ec; border-radius: 8px; padding: 6px 8px 8px; margin-top: 6px; }
+  .check { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .check label { display: flex; gap: 4px; align-items: center; margin: 0; color: #102a43; font-size: 14px; }
+  .hinweis { font-size: 13px; color: #627d98; margin: 4px 0; line-height: 1.4; }
+  input[type=range] { width: 100%; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Geschichten-Editor</h1>
+  <select id="wahl"></select>
+  <button id="neu">+ Neue Geschichte</button>
+  <button class="haupt" id="spieleSeite">▶ Seite</button>
+  <button class="haupt" id="spieleAlles">▶ Ganze Geschichte</button>
+  <button id="zipBtn">ZIP herunterladen</button>
+  <button id="kopieren">Text kopieren</button>
+  <span class="stand" id="stand"></span>
+</header>
+<div class="wrap">
+  <div>
+    <div id="buehne"></div>
+    <div class="seiten" id="seiten"></div>
+    <p class="hinweis">Figuren mit Finger oder Maus verschieben. Antippen wählt eine Figur aus. Halbdurchsichtige Figuren sind versteckt und erscheinen erst durch eine Aktion. Gelbe Geisterbilder zeigen, wohin eine Aktion die Figur bewegt; auch sie lassen sich ziehen.</p>
+  </div>
+  <div class="panel" id="panel"></div>
+</div>
+<script src="lib/phaser.min.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/assets2.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/stimme.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/geschichten-liste.js"></script>
+<script src="js/geschichten.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>
