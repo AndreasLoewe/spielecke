@@ -10,13 +10,11 @@ var BILD_NAMEN = {
   cat: 'Katze', dog: 'Hund', duck: 'Ente', teddy: 'Teddy', ball: 'Ball', balloon: 'Luftballon', bike: 'Fahrrad',
   tree: 'Baum', star: 'Stern', blanket: 'Decke'
 };
-var KOMMT = { '': 'ist schon da', links: 'von links', rechts: 'von rechts', oben: 'fällt von oben', unten: 'kommt von unten', klein: 'wächst' };
-var ANIMATIONEN = { '': 'keine', wackeln: 'wackeln', huepfen: 'hüpfen', schweben: 'schweben', pulsieren: 'pulsieren', drehen: 'drehen', fahren: 'fahren (rütteln)' };
-var TOENE = { '': 'kein', pop: 'Plopp', success: 'Jubel', tap: 'Klick', flip: 'Ping', wrong: 'Oh-oh' };
+var KOMMT = G_KOMMT, ANIMATIONEN = G_ANIMATIONEN, TOENE = G_TOENE;
 
 var $ = function (id) { return document.getElementById(id); };
 var ENTWURF_KEY = 'spielecke-editor';
-var repo = [], repoIndex = [], entwuerfe = {}, g = null, nr = 0, sel = null, aktionSel = null;
+var repo = [], repoIndex = [], entwuerfe = {}, g = null, nr = 0, sel = null, aktionSel = null, schrittNr = 0;
 try { entwuerfe = JSON.parse(localStorage.getItem(ENTWURF_KEY) || '{}'); } catch (e) {}
 
 // ---------- Eigene Bilder (IndexedDB) ----------
@@ -97,7 +95,8 @@ function oeffnen(datei) {
   var alle = auswahlListe();
   g = JSON.parse(JSON.stringify(alle[datei]));
   g.datei = datei;
-  nr = 0; sel = null; aktionSel = null;
+  g.seiten.forEach(function (s) { if (s.tippen && !s.schritte) s.schritte = [s.tippen]; delete s.tippen; });
+  nr = 0; sel = null; aktionSel = null; schrittNr = 0;
   $('wahl').value = datei;
   alleBilderLaden();
   allesNeu();
@@ -112,11 +111,19 @@ function alleBilderLaden() {
 function sauber() {
   var c = JSON.parse(JSON.stringify(g));
   delete c.datei; delete c.geaendert;
+  function leerWeg(o) {
+    Object.keys(o).forEach(function (k) {
+      if (o[k] && typeof o[k] === 'object' && !Array.isArray(o[k])) { leerWeg(o[k]); if (!Object.keys(o[k]).length) delete o[k]; }
+      else if (o[k] === '' || o[k] === false || o[k] === null || (o[k] === 0 && k !== 'x' && k !== 'y')) delete o[k];
+    });
+  }
   c.seiten.forEach(function (s) {
-    (s.figuren || []).forEach(function (f) { Object.keys(f).forEach(function (k) { if (f[k] === '' || f[k] === false || f[k] === null) delete f[k]; }); });
-    if (s.tippen) {
-      if (!s.tippen.figur) delete s.tippen;
-      else (s.tippen.aktionen || []).forEach(function (a) { Object.keys(a).forEach(function (k) { if (a[k] === '' || a[k] === false || a[k] === null) delete a[k]; }); });
+    (s.figuren || []).forEach(leerWeg);
+    if (!s.wetter) delete s.wetter;
+    if (s.schritte) {
+      s.schritte = s.schritte.filter(function (t) { return t.figur; });
+      s.schritte.forEach(function (t) { (t.aktionen || []).forEach(leerWeg); if (!t.danach) delete t.danach; });
+      if (!s.schritte.length) delete s.schritte;
     }
   });
   return c;
@@ -206,7 +213,7 @@ class EditorScene extends Phaser.Scene {
       if (sel === f) scene.ausgewaehlt = img;
     });
     // Geister: Ziele der Bewegungs-Aktionen.
-    var t = s.tippen;
+    var t = (s.schritte || [])[schrittNr];
     if (t && t.aktionen) t.aktionen.forEach(function (a) {
       if (a.x === undefined && a.y === undefined) return;
       var f = (s.figuren || []).filter(function (x) { return x.id === a.figur; })[0];
@@ -239,7 +246,7 @@ function seitenLeiste() {
   g.seiten.forEach(function (s, i) { h += '<button class="nr' + (i === nr ? ' aktiv' : '') + '" data-i="' + i + '">' + (i + 1) + '</button>'; });
   h += '<button id="sNeu">+ Seite</button><button id="sKopie">Seite kopieren</button><button id="sLinks">◀</button><button id="sRechts">▶</button><button class="weg" id="sWeg">Seite löschen</button>';
   $('seiten').innerHTML = h;
-  $('seiten').querySelectorAll('.nr').forEach(function (b) { b.onclick = function () { nr = +b.dataset.i; sel = null; aktionSel = null; allesNeu(); }; });
+  $('seiten').querySelectorAll('.nr').forEach(function (b) { b.onclick = function () { nr = +b.dataset.i; sel = null; aktionSel = null; schrittNr = 0; allesNeu(); }; });
   $('sNeu').onclick = function () { g.seiten.splice(nr + 1, 0, neueSeite()); nr++; merken(); allesNeu(); };
   $('sKopie').onclick = function () { g.seiten.splice(nr + 1, 0, JSON.parse(JSON.stringify(g.seiten[nr]))); nr++; merken(); allesNeu(); };
   $('sLinks').onclick = function () { if (nr > 0) { var s = g.seiten.splice(nr, 1)[0]; g.seiten.splice(nr - 1, 0, s); nr--; merken(); allesNeu(); } };
@@ -265,7 +272,10 @@ function bilderMap(extra) {
 function figurIds() { var m = { '': '– keine –' }; (g.seiten[nr].figuren || []).forEach(function (f) { m[f.id] = f.id; }); return m; }
 
 function panel() {
-  var s = g.seiten[nr], t = s.tippen || {}, h = '';
+  var s = g.seiten[nr], h = '';
+  s.schritte = s.schritte || [];
+  if (schrittNr >= s.schritte.length) schrittNr = Math.max(0, s.schritte.length - 1);
+  var t = s.schritte[schrittNr] || null;
   h += '<h2>Geschichte</h2><label>Titel</label><input type="text" id="gTitel" value="' + esc(g.titel) + '">';
   h += '<label>Bild auf der Auswahlkarte</label><select id="gBild">' + optionen(bilderMap(), g.bild) + '</select>';
   h += '<label>Schlusssatz</label><input type="text" id="gEnde" value="' + esc(g.ende) + '">';
@@ -276,6 +286,7 @@ function panel() {
   Object.keys(eigeneBilder).forEach(function (n) { hgMap['datei:' + n] = 'Eigenes Bild: ' + n; });
   if (s.hintergrund && !hgMap[s.hintergrund]) hgMap[s.hintergrund] = s.hintergrund;
   h += '<label>Hintergrund</label><div class="zeile"><select id="sHg">' + optionen(hgMap, s.hintergrund) + '</select><button class="klein" id="sHgDatei">Eigenes Bild …</button></div>';
+  h += '<label>Wetter</label><select id="sWetter">' + optionen(G_WETTER, s.wetter) + '</select>';
   h += '<label>Erzähltext</label><textarea id="sText">' + esc(s.text) + '</textarea>';
 
   h += '<h2>Figuren</h2><div class="liste">';
@@ -285,28 +296,38 @@ function panel() {
   h += '</div><div class="zeile" style="margin-top:6px"><select id="fNeuBild">' + optionen(bilderMap()) + '</select><button class="klein" id="fNeu">+ Figur</button><button class="klein" id="fNeuDatei">Eigenes Bild …</button></div>';
 
   if (sel) {
+    var r = sel.antippen || {};
     h += '<div class="box"><b>' + esc(sel.id) + '</b>';
     h += '<div class="zeile"><div><label>Name</label><input type="text" id="fId" value="' + esc(sel.id) + '"></div><div><label>Bild</label><select id="fBild">' + optionen(bilderMap(sel.bild), sel.bild) + '</select></div></div>';
     h += '<label>Größe: <span id="fGrWert">' + (sel.groesse || 200) + '</span> px</label><input type="range" id="fGr" min="30" max="900" value="' + (sel.groesse || 200) + '">';
-    h += '<div class="zeile"><div><label>Auftritt</label><select id="fKommt">' + optionen(KOMMT, sel.kommt) + '</select></div><div><label>Animation</label><select id="fAnim">' + optionen(ANIMATIONEN, sel.animation) + '</select></div></div>';
+    h += '<div class="zeile"><div><label>Auftritt</label><select id="fKommt">' + optionen(KOMMT, sel.kommt) + '</select></div><div><label>Bewegung (immer)</label><select id="fAnim">' + optionen(ANIMATIONEN, sel.animation) + '</select></div></div>';
+    h += '<label>Effekt (immer)</label><select id="fEffekt">' + optionen(G_DAUEREFFEKT, sel.effekt) + '</select>';
     h += '<div class="check"><label><input type="checkbox" id="fSpiegel"' + (sel.spiegeln ? ' checked' : '') + '> gespiegelt</label><label><input type="checkbox" id="fVersteckt"' + (sel.versteckt ? ' checked' : '') + '> versteckt (erscheint durch Aktion)</label></div>';
+    h += '<label style="margin-top:10px"><b>Wenn David sie einfach so antippt</b></label>';
+    h += '<div class="zeile"><div><label>Bewegung</label><select id="rBew">' + optionen(G_REAKTION, r.bewegung) + '</select></div><div><label>Ton</label><select id="rTon">' + optionen(Object.assign({ '': 'passend (Standard)', stumm: 'keiner' }, (function () { var m = Object.assign({}, TOENE); delete m['']; return m; })()), r.ton) + '</select></div></div>';
+    h += '<div class="zeile"><div><label>Effekt</label><select id="rEffekt">' + optionen(G_EFFEKT, r.effekt) + '</select></div></div>';
+    h += '<label>Satz (optional)</label><input type="text" id="rSatz" value="' + esc(r.satz) + '" placeholder="z. B. Hallo, ich bin Berta!">';
     h += '<div class="zeile" style="margin-top:8px"><button id="fVor">Nach vorn</button><button id="fZur">Nach hinten</button><button class="weg" id="fWeg">Löschen</button></div></div>';
   }
 
-  h += '<h2>Aufgabe für David</h2>';
-  h += '<label>Was soll er antippen?</label><select id="tFigur">' + optionen(figurIds(), t.figur) + '</select>';
-  if (t.figur) {
+  h += '<h2>Aufgaben für David</h2><div class="seiten" style="margin-top:0">';
+  s.schritte.forEach(function (x, i) { h += '<button class="nr' + (i === schrittNr ? ' aktiv' : '') + '" data-schritt="' + i + '">Schritt ' + (i + 1) + '</button>'; });
+  h += '<button id="schrittNeu">+ Schritt</button>' + (t ? '<button class="weg" id="schrittWeg">Schritt löschen</button>' : '') + '</div>';
+  if (!s.schritte.length) h += '<p class="hinweis">Ohne Schritt erscheint gleich der Weiter-Pfeil.</p>';
+  if (t) {
+    h += '<label>Was soll er antippen?</label><select id="tFigur">' + optionen(figurIds(), t.figur) + '</select>';
     h += '<label>Aufforderung</label><input type="text" id="tHinweis" value="' + esc(t.hinweis) + '" placeholder="Tippe auf …">';
     h += '<label>Satz danach</label><input type="text" id="tDanach" value="' + esc(t.danach) + '">';
     h += '<h2>Was passiert dann?</h2><div class="liste">';
     (t.aktionen || []).forEach(function (a, i) { h += '<div class="eintrag' + (a === aktionSel ? ' aktiv' : '') + '" data-a="' + i + '"><span>' + (i + 1) + '. ' + esc(aktionText(a)) + '</span></div>'; });
     h += '</div><button id="aNeu" style="margin-top:6px">+ Aktion</button>';
     if (aktionSel) {
-      var a = aktionSel;
+      var a = aktionSel, bewegt = a.x !== undefined || a.y !== undefined;
       h += '<div class="box"><div class="zeile"><div><label>Figur</label><select id="aFigur">' + optionen(figurIds(), a.figur) + '</select></div><div><label>Ton</label><select id="aTon">' + optionen(TOENE, a.ton) + '</select></div></div>';
-      h += '<div class="check"><label><input type="checkbox" id="aBewegen"' + (a.x !== undefined || a.y !== undefined ? ' checked' : '') + '> bewegen (gelbes Geisterbild ziehen)</label></div>';
-      h += '<div class="check"><label><input type="checkbox" id="aZeigen"' + (a.zeigen ? ' checked' : '') + '> erscheint</label><label><input type="checkbox" id="aWeg"' + (a.verstecken ? ' checked' : '') + '> verschwindet</label><label><input type="checkbox" id="aSpiegeln"' + (a.spiegeln ? ' checked' : '') + '> umdrehen</label></div>';
+      h += '<div class="check"><label><input type="checkbox" id="aBewegen"' + (bewegt ? ' checked' : '') + '> bewegen (gelbes Geisterbild ziehen)</label>' + (bewegt ? '<label><input type="checkbox" id="aLaufen"' + (a.laufen ? ' checked' : '') + '> laufen (wippt, schaut in Laufrichtung)</label>' : '') + '</div>';
+      h += '<div class="check"><label><input type="checkbox" id="aZeigen"' + (a.zeigen ? ' checked' : '') + '> erscheint</label><label><input type="checkbox" id="aWeg"' + (a.verstecken ? ' checked' : '') + '> verschwindet</label><label><input type="checkbox" id="aSpiegeln"' + (a.spiegeln !== undefined && a.spiegeln !== '' ? ' checked' : '') + '> umdrehen</label></div>';
       h += '<div class="zeile"><div><label>Hüpfer</label><input type="number" id="aSpringen" min="0" max="10" value="' + (a.springen || 0) + '"></div><div><label>Drehen (Grad)</label><input type="number" id="aDrehen" step="45" value="' + (a.drehen || 0) + '"></div><div><label>Neue Größe</label><input type="number" id="aGroesse" min="0" value="' + (a.groesse || 0) + '"></div></div>';
+      h += '<div class="zeile"><div><label>Effekt</label><select id="aEffekt">' + optionen(G_EFFEKT, a.effekt) + '</select></div><div><label>Kamera</label><select id="aKamera">' + optionen(G_KAMERA, a.kamera) + '</select></div>' + (a.kamera === 'heran' ? '<div><label>Zoom</label><input type="number" id="aZoom" min="1.1" max="3" step="0.1" value="' + (a.zoom || 1.8) + '"></div>' : '') + '</div>';
       h += '<div class="zeile"><div><label>Wartezeit (Sek.)</label><input type="number" id="aWarte" min="0" step="0.1" value="' + ((a.warte || 0) / 1000) + '"></div><div><label>Dauer (Sek.)</label><input type="number" id="aDauer" min="0.1" step="0.1" value="' + ((a.dauer || 1200) / 1000) + '"></div></div>';
       h += '<div class="zeile" style="margin-top:8px"><button id="aHoch">▲</button><button id="aRunter">▼</button><button class="weg" id="aLoeschen">Aktion löschen</button></div></div>';
     }
@@ -316,19 +337,21 @@ function panel() {
 }
 function aktionText(a) {
   var t = [];
-  if (a.x !== undefined || a.y !== undefined) t.push('bewegt sich');
+  if (a.x !== undefined || a.y !== undefined) t.push(a.laufen ? 'läuft' : 'bewegt sich');
   if (a.zeigen) t.push('erscheint');
   if (a.verstecken) t.push('verschwindet');
   if (a.springen) t.push(a.springen + '× hüpfen');
   if (a.drehen) t.push('dreht sich');
   if (a.groesse) t.push('neue Größe');
   if (a.spiegeln !== undefined && a.spiegeln !== '') t.push('dreht um');
+  if (a.effekt) t.push(G_EFFEKT[a.effekt] || a.effekt);
+  if (a.kamera) t.push('Kamera ' + (G_KAMERA[a.kamera] || a.kamera));
   if (a.ton) t.push('Ton ' + (TOENE[a.ton] || a.ton));
   return (a.figur || '?') + ': ' + (t.join(', ') || 'nichts') + (a.warte ? ' (nach ' + a.warte / 1000 + ' s)' : '');
 }
 function an(id, ev, fn) { var el = $(id); if (el) el[ev] = fn; }
 function verdrahten() {
-  var s = g.seiten[nr];
+  var s = g.seiten[nr], t = s.schritte[schrittNr];
   function aend(fn, neuZeichnen, neuPanel) { return function (e) { fn(e.target); merken(); if (neuZeichnen !== false) zeichnen(); if (neuPanel) panel(); }; }
   an('gTitel', 'oninput', aend(function (el) { g.titel = el.value; auswahlListe(); }, false));
   an('gBild', 'onchange', aend(function (el) { g.bild = el.value; }, false));
@@ -343,6 +366,7 @@ function verdrahten() {
   an('gEnde', 'oninput', aend(function (el) { g.ende = el.value; }, false));
   an('sHg', 'onchange', aend(function (el) { s.hintergrund = el.value; }));
   an('sHgDatei', 'onclick', function () { bildDatei(function (b) { s.hintergrund = b; merken(); allesNeu(); }); });
+  an('sWetter', 'onchange', aend(function (el) { s.wetter = el.value; }, false));
   an('sText', 'oninput', aend(function (el) { s.text = el.value; }, false));
   document.querySelectorAll('#panel .eintrag[data-i]').forEach(function (d) { d.onclick = function () { sel = s.figuren[+d.dataset.i]; aktionSel = null; panel(); zeichnen(); }; });
   function figurNeu(bild) {
@@ -355,33 +379,47 @@ function verdrahten() {
   an('fNeu', 'onclick', function () { figurNeu($('fNeuBild').value); });
   an('fNeuDatei', 'onclick', function () { bildDatei(figurNeu); });
   if (sel) {
+    var rr = function () { sel.antippen = sel.antippen || {}; return sel.antippen; };
     an('fId', 'onchange', aend(function (el) {
       var alt = sel.id, neu = el.value.trim() || alt;
       sel.id = neu;
-      if (s.tippen) { if (s.tippen.figur === alt) s.tippen.figur = neu; (s.tippen.aktionen || []).forEach(function (a) { if (a.figur === alt) a.figur = neu; }); }
+      s.schritte.forEach(function (x) { if (x.figur === alt) x.figur = neu; (x.aktionen || []).forEach(function (a) { if (a.figur === alt) a.figur = neu; }); });
     }, true, true));
     an('fBild', 'onchange', aend(function (el) { sel.bild = el.value; }));
     an('fGr', 'oninput', aend(function (el) { sel.groesse = +el.value; $('fGrWert').textContent = el.value; }));
     an('fKommt', 'onchange', aend(function (el) { sel.kommt = el.value; }, false));
     an('fAnim', 'onchange', aend(function (el) { sel.animation = el.value; }, false));
+    an('fEffekt', 'onchange', aend(function (el) { sel.effekt = el.value; }, false));
     an('fSpiegel', 'onchange', aend(function (el) { sel.spiegeln = el.checked; }));
     an('fVersteckt', 'onchange', aend(function (el) { sel.versteckt = el.checked; }, true, true));
+    an('rBew', 'onchange', aend(function (el) { rr().bewegung = el.value; }, false));
+    an('rTon', 'onchange', aend(function (el) { rr().ton = el.value; }, false));
+    an('rEffekt', 'onchange', aend(function (el) { rr().effekt = el.value; }, false));
+    an('rSatz', 'oninput', aend(function (el) { rr().satz = el.value; }, false));
     an('fVor', 'onclick', function () { var i = s.figuren.indexOf(sel); s.figuren.splice(i, 1); s.figuren.push(sel); merken(); allesNeu(); });
     an('fZur', 'onclick', function () { var i = s.figuren.indexOf(sel); s.figuren.splice(i, 1); s.figuren.unshift(sel); merken(); allesNeu(); });
     an('fWeg', 'onclick', function () { s.figuren.splice(s.figuren.indexOf(sel), 1); sel = null; merken(); allesNeu(); });
   }
-  an('tFigur', 'onchange', aend(function (el) {
-    if (!el.value) { delete s.tippen; return; }
-    s.tippen = s.tippen || { hinweis: '', danach: '', aktionen: [] };
-    s.tippen.figur = el.value;
-  }, true, true));
-  an('tHinweis', 'oninput', aend(function (el) { s.tippen.hinweis = el.value; }, false));
-  an('tDanach', 'oninput', aend(function (el) { s.tippen.danach = el.value; }, false));
-  document.querySelectorAll('#panel .eintrag[data-a]').forEach(function (d) { d.onclick = function () { aktionSel = s.tippen.aktionen[+d.dataset.a]; sel = null; panel(); zeichnen(); }; });
+  document.querySelectorAll('#panel [data-schritt]').forEach(function (b) { b.onclick = function () { schrittNr = +b.dataset.schritt; aktionSel = null; panel(); zeichnen(); }; });
+  an('schrittNeu', 'onclick', function () {
+    var erste = (s.figuren || [])[0];
+    s.schritte.push({ figur: sel ? sel.id : (erste ? erste.id : ''), hinweis: '', danach: '', aktionen: [] });
+    schrittNr = s.schritte.length - 1; aktionSel = null; merken(); panel(); zeichnen();
+  });
+  an('schrittWeg', 'onclick', function () {
+    var b = $('schrittWeg');
+    if (b.dataset.sicher !== '1') { b.dataset.sicher = '1'; b.textContent = 'Wirklich?'; return; }
+    s.schritte.splice(schrittNr, 1); schrittNr = Math.max(0, schrittNr - 1); aktionSel = null; merken(); panel(); zeichnen();
+  });
+  if (!t) return;
+  an('tFigur', 'onchange', aend(function (el) { t.figur = el.value; }, true, true));
+  an('tHinweis', 'oninput', aend(function (el) { t.hinweis = el.value; }, false));
+  an('tDanach', 'oninput', aend(function (el) { t.danach = el.value; }, false));
+  document.querySelectorAll('#panel .eintrag[data-a]').forEach(function (d) { d.onclick = function () { aktionSel = t.aktionen[+d.dataset.a]; sel = null; panel(); zeichnen(); }; });
   an('aNeu', 'onclick', function () {
-    s.tippen.aktionen = s.tippen.aktionen || [];
-    var a = { figur: s.tippen.figur, springen: 1 };
-    s.tippen.aktionen.push(a); aktionSel = a; sel = null; merken(); panel(); zeichnen();
+    t.aktionen = t.aktionen || [];
+    var a = { figur: t.figur, springen: 1 };
+    t.aktionen.push(a); aktionSel = a; sel = null; merken(); panel(); zeichnen();
   });
   if (aktionSel) {
     var a = aktionSel;
@@ -391,17 +429,21 @@ function verdrahten() {
       if (el.checked) {
         var f = s.figuren.filter(function (x) { return x.id === a.figur; })[0] || { x: 640, y: 660 };
         a.x = Math.min(W - 60, f.x + 200); a.y = f.y;
-      } else { delete a.x; delete a.y; }
+      } else { delete a.x; delete a.y; delete a.laufen; }
     }, true, true));
+    an('aLaufen', 'onchange', aend(function (el) { a.laufen = el.checked; }, false, true));
     an('aZeigen', 'onchange', aend(function (el) { a.zeigen = el.checked; }, false, true));
     an('aWeg', 'onchange', aend(function (el) { a.verstecken = el.checked; }, false, true));
     an('aSpiegeln', 'onchange', aend(function (el) { if (el.checked) { var f = s.figuren.filter(function (x) { return x.id === a.figur; })[0]; a.spiegeln = !(f && f.spiegeln); } else delete a.spiegeln; }, false, true));
     an('aSpringen', 'onchange', aend(function (el) { a.springen = +el.value || 0; }, false, true));
     an('aDrehen', 'onchange', aend(function (el) { a.drehen = +el.value || 0; }, false, true));
     an('aGroesse', 'onchange', aend(function (el) { a.groesse = +el.value || 0; }, true, true));
+    an('aEffekt', 'onchange', aend(function (el) { a.effekt = el.value; }, false, true));
+    an('aKamera', 'onchange', aend(function (el) { a.kamera = el.value; }, false, true));
+    an('aZoom', 'onchange', aend(function (el) { a.zoom = +el.value || 1.8; }, false));
     an('aWarte', 'onchange', aend(function (el) { a.warte = Math.round((+el.value || 0) * 1000); }, false, true));
     an('aDauer', 'onchange', aend(function (el) { a.dauer = Math.round((+el.value || 1.2) * 1000); }, false, true));
-    var liste = s.tippen.aktionen, i = liste.indexOf(a);
+    var liste = t.aktionen, i = liste.indexOf(a);
     an('aHoch', 'onclick', function () { if (i > 0) { liste.splice(i, 1); liste.splice(i - 1, 0, a); merken(); panel(); } });
     an('aRunter', 'onclick', function () { if (i < liste.length - 1) { liste.splice(i, 1); liste.splice(i + 1, 0, a); merken(); panel(); } });
     an('aLoeschen', 'onclick', function () { liste.splice(i, 1); aktionSel = null; merken(); panel(); zeichnen(); });

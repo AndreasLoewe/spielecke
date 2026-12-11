@@ -12,7 +12,7 @@ Tablet-App für unseren Sohn (4 Jahre) rund um Feuerwehr und Polizei. Alles geht
 | **Drehleiter-Rettung** | Ein Tier sitzt im Hochhaus fest. Schritt für Schritt wie bei der Feuerwehr: Drehleiter zum gelben Platz schieben, beide Stützen runter, Leiter aufrichten, ausfahren, Tier antippen (springt in den Korb), Leiter einfahren. Ein gelber Pfeil zeigt immer, was dran ist. Erst 1 Tier, dann 2, dann 3 (dazwischen Stützen hoch und umparken). |
 | **Such-Einsatz** | Wimmelbild: „Wo ist der Teddy?“ oder „Finde drei Hunde!“. Falsch getippt sagt die Stimme, was es ist. Oben steht, was gesucht wird; Antippen der Leiste wiederholt den Auftrag. Wird mit mehr Dingen und mehr Suchaufgaben schwerer. |
 | **Sortier-Wache** | Feuerwehr-Sachen (Helm, Schlauch, Hydrant …) zur Feuerwache ziehen, Polizei-Sachen (Mütze, Kelle, Polizeiauto) zur Polizeiwache. Erst 4 Sachen, dann 6, dann 8. |
-| **Geschichten** | Bildergeschichten zum Mitmachen: Die Stimme erzählt, David tippt etwas an (es pulsiert), dann passiert etwas und der grüne Pfeil blättert weiter. Neue Geschichten sind Datendateien in `geschichten/` (siehe `geschichten/LIESMICH.md`), bearbeitet im Geschichten-Editor `editor.html`. |
+| **Geschichten** | Bildergeschichten zum Mitmachen: Die Stimme erzählt, David tippt etwas an (es pulsiert), dann passiert etwas und der grüne Pfeil blättert weiter. Figuren blinzeln, atmen, laufen und machen Geräusche, alles lässt sich antippen, dazu Wetter, Effekte und Kamerafahrten, mehrere Aufgaben pro Seite. Neue Geschichten sind Datendateien in `geschichten/` (siehe `geschichten/LIESMICH.md`), bearbeitet im Geschichten-Editor `editor.html`. |
 
 Der orange Knopf oben links führt immer zurück zum Startbild.
 

@@ -7,16 +7,22 @@
       "figuren": [
         { "id": "scheune", "bild": "scheune", "x": 900, "y": 600, "groesse": 380 },
         { "id": "zaun", "bild": "zaun", "x": 330, "y": 640, "groesse": 420 },
-        { "id": "wolke", "bild": "wolke", "x": 760, "y": 170, "groesse": 220, "animation": "schweben" },
+        { "id": "wolke", "bild": "wolke", "x": 760, "y": 170, "groesse": 220, "animation": "schweben", "antippen": { "bewegung": "springen", "effekt": "wasser", "ton": "wasser" } },
+        { "id": "schwein", "bild": "schwein", "x": 520, "y": 670, "groesse": 170, "effekt": "zzz", "animation": "atmen" },
         { "id": "sonne", "bild": "sonne", "x": 200, "y": 620, "groesse": 200 }
       ],
       "text": "Es ist noch ganz früh am Morgen auf dem Bauernhof. Alle schlafen noch.",
-      "tippen": {
-        "figur": "sonne",
-        "hinweis": "Tippe auf die Sonne, damit sie aufgeht!",
-        "aktionen": [ { "figur": "sonne", "y": 260, "dauer": 2000 } ],
-        "danach": "Guten Morgen, Sonne! Jetzt wird es hell und alle wachen auf."
-      }
+      "schritte": [
+        {
+          "figur": "sonne",
+          "hinweis": "Tippe auf die Sonne, damit sie aufgeht!",
+          "aktionen": [
+            { "figur": "sonne", "y": 260, "dauer": 2000, "ton": "zwitschern" },
+            { "figur": "sonne", "effekt": "funken", "warte": 2000 }
+          ],
+          "danach": "Guten Morgen, Sonne! Jetzt wird es hell und alle wachen auf."
+        }
+      ]
     },
     {
       "hintergrund": "bauernhof",
@@ -24,79 +30,128 @@
         { "id": "scheune", "bild": "scheune", "x": 1060, "y": 600, "groesse": 340 },
         { "id": "sonne", "bild": "sonne", "x": 160, "y": 230, "groesse": 150, "animation": "pulsieren" },
         { "id": "ei", "bild": "ei", "x": 560, "y": 660, "groesse": 60, "versteckt": true },
-        { "id": "huhn", "bild": "huhn", "x": 560, "y": 660, "groesse": 170, "kommt": "links", "animation": "wackeln" }
+        { "id": "huhn", "bild": "huhn", "x": 560, "y": 660, "groesse": 170, "kommt": "links", "animation": "picken" }
       ],
       "text": "Das Huhn Frieda gackert ganz aufgeregt. Was ist da wohl los?",
-      "tippen": {
-        "figur": "huhn",
-        "hinweis": "Tippe auf das Huhn!",
-        "aktionen": [
-          { "figur": "huhn", "springen": 2 },
-          { "figur": "huhn", "x": 760, "dauer": 900, "warte": 900 },
-          { "figur": "ei", "zeigen": true, "warte": 1300, "ton": "success" }
-        ],
-        "danach": "Ein Ei! Frieda hat ein Ei gelegt."
-      }
+      "schritte": [
+        {
+          "figur": "huhn",
+          "hinweis": "Tippe auf das Huhn!",
+          "aktionen": [
+            { "figur": "huhn", "springen": 2, "ton": "gackern" },
+            { "figur": "huhn", "x": 780, "dauer": 1200, "warte": 900, "laufen": true },
+            { "figur": "ei", "zeigen": true, "warte": 1500, "effekt": "sterne", "ton": "success" }
+          ],
+          "danach": "Ein Ei! Frieda hat ein Ei gelegt."
+        },
+        {
+          "figur": "ei",
+          "hinweis": "Tippe auf das Ei!",
+          "aktionen": [
+            { "figur": "ei", "kamera": "heran", "zoom": 2, "dauer": 1200 },
+            { "figur": "ei", "effekt": "herzen", "warte": 1200, "ton": "plopp" }
+          ],
+          "danach": "So ein schönes, frisches Ei!"
+        }
+      ]
     },
     {
       "hintergrund": "bauernhof",
       "figuren": [
         { "id": "zaun", "bild": "zaun", "x": 1000, "y": 640, "groesse": 420 },
-        { "id": "kuh", "bild": "kuh", "x": 780, "y": 660, "groesse": 320, "kommt": "rechts" },
+        { "id": "kuh", "bild": "kuh", "x": 800, "y": 660, "groesse": 320, "kommt": "rechts", "animation": "atmen" },
         { "id": "heu", "bild": "heu", "x": 230, "y": 660, "groesse": 180 }
       ],
       "text": "Die Kuh Berta hat großen Hunger. Muuuh!",
-      "tippen": {
-        "figur": "heu",
-        "hinweis": "Tippe auf das Heu und bring es zu Berta!",
-        "aktionen": [
-          { "figur": "heu", "x": 650, "dauer": 1400 },
-          { "figur": "heu", "groesse": 90, "dauer": 1200, "warte": 1600 },
-          { "figur": "kuh", "springen": 1, "warte": 2800 }
-        ],
-        "danach": "Mampf, mampf! Das schmeckt Berta aber gut."
-      }
+      "schritte": [
+        {
+          "figur": "heu",
+          "hinweis": "Tippe auf das Heu und bring es zu Berta!",
+          "aktionen": [ { "figur": "heu", "x": 590, "dauer": 1400 } ]
+        },
+        {
+          "figur": "kuh",
+          "hinweis": "Und jetzt tippe auf Berta!",
+          "aktionen": [
+            { "figur": "kuh", "ton": "muh" },
+            { "figur": "heu", "groesse": 40, "dauer": 1500, "warte": 300 },
+            { "figur": "heu", "verstecken": true, "warte": 1800 },
+            { "figur": "kuh", "springen": 1, "effekt": "herzen", "warte": 2000 }
+          ],
+          "danach": "Mampf, mampf! Das schmeckt Berta aber gut."
+        }
+      ]
     },
     {
       "hintergrund": "bauernhof",
       "figuren": [
-        { "id": "pfuetze", "bild": "pfuetze", "x": 820, "y": 690, "groesse": 360 },
-        { "id": "schwein", "bild": "schwein", "x": 330, "y": 660, "groesse": 260, "animation": "huepfen" }
+        { "id": "pfuetze", "bild": "pfuetze", "x": 860, "y": 690, "groesse": 360 },
+        { "id": "schwein", "bild": "schwein", "x": 300, "y": 660, "groesse": 240, "animation": "huepfen" }
       ],
       "text": "Das Schwein Paul sieht eine große Matschpfütze.",
-      "tippen": {
-        "figur": "schwein",
-        "hinweis": "Tippe auf Paul, dann springt er hinein!",
-        "aktionen": [
-          { "figur": "schwein", "x": 820, "y": 700, "dauer": 1000 },
-          { "figur": "schwein", "springen": 3, "warte": 1100, "ton": "pop" }
-        ],
-        "danach": "Platsch! Paul liebt Matsch."
-      }
+      "schritte": [
+        {
+          "figur": "schwein",
+          "hinweis": "Tippe auf Paul, dann springt er hinein!",
+          "aktionen": [
+            { "figur": "schwein", "x": 860, "y": 700, "dauer": 1400, "laufen": true, "ton": "oink" },
+            { "figur": "schwein", "kamera": "heran", "zoom": 1.5, "dauer": 800, "warte": 1400 },
+            { "figur": "schwein", "springen": 3, "effekt": "spritzer", "ton": "platsch", "warte": 2200 }
+          ],
+          "danach": "Platsch! Paul liebt Matsch."
+        }
+      ]
     },
     {
       "hintergrund": "bauernhof",
       "figuren": [
         { "id": "scheune", "bild": "scheune", "x": 190, "y": 600, "groesse": 330 },
-        { "id": "baeuerin", "bild": "baeuerin", "x": 470, "y": 670, "groesse": 110, "kommt": "unten" },
-        { "id": "traktor", "bild": "traktor", "x": 720, "y": 680, "groesse": 300 }
+        { "id": "baeuerin", "bild": "baeuerin", "x": 470, "y": 670, "groesse": 110, "kommt": "unten", "antippen": { "bewegung": "springen", "satz": "Hallo, ich bin die Bäuerin Anna!" } },
+        { "id": "traktor", "bild": "traktor", "x": 720, "y": 680, "groesse": 300, "animation": "fahren", "effekt": "rauch" }
       ],
       "text": "Jetzt fährt die Bäuerin mit dem Traktor aufs Feld.",
-      "tippen": {
-        "figur": "traktor",
-        "hinweis": "Tippe auf den Traktor!",
-        "aktionen": [
-          { "figur": "baeuerin", "verstecken": true },
-          { "figur": "traktor", "springen": 1, "warte": 400 },
-          { "figur": "traktor", "x": 1500, "dauer": 2200, "warte": 900 }
-        ],
-        "danach": "Brumm, brumm! Und ab geht es aufs Feld."
-      }
+      "schritte": [
+        {
+          "figur": "traktor",
+          "hinweis": "Tippe auf den Traktor!",
+          "aktionen": [
+            { "figur": "baeuerin", "verstecken": true },
+            { "figur": "traktor", "springen": 1, "warte": 400, "ton": "brumm" },
+            { "figur": "traktor", "x": 1500, "dauer": 2200, "warte": 900 }
+          ],
+          "danach": "Brumm, brumm! Und ab geht es aufs Feld."
+        }
+      ]
+    },
+    {
+      "hintergrund": "bauernhof",
+      "wetter": "regen",
+      "figuren": [
+        { "id": "scheune", "bild": "scheune", "x": 1060, "y": 600, "groesse": 340 },
+        { "id": "pfuetze", "bild": "pfuetze", "x": 420, "y": 690, "groesse": 320 },
+        { "id": "schwein", "bild": "schwein", "x": 420, "y": 700, "groesse": 200, "effekt": "herzen", "animation": "huepfen" },
+        { "id": "huhn", "bild": "huhn", "x": 700, "y": 660, "groesse": 150, "animation": "wackeln" }
+      ],
+      "text": "Oh, es fängt an zu regnen! Paul freut sich: noch mehr Matsch!",
+      "schritte": [
+        {
+          "figur": "huhn",
+          "hinweis": "Tippe auf Frieda, damit sie ins Trockene läuft!",
+          "aktionen": [
+            { "figur": "huhn", "x": 1060, "y": 600, "dauer": 1500, "laufen": true, "ton": "gackern" },
+            { "figur": "huhn", "verstecken": true, "warte": 1500 }
+          ],
+          "danach": "Frieda ist in der Scheune. Da ist es schön trocken."
+        }
+      ]
     },
     {
       "hintergrund": "nacht",
+      "wetter": "sterne",
       "figuren": [
-        { "id": "scheune", "bild": "scheune", "x": 640, "y": 620, "groesse": 400, "kommt": "klein" }
+        { "id": "scheune", "bild": "scheune", "x": 640, "y": 620, "groesse": 400, "kommt": "klein" },
+        { "id": "kuh", "bild": "kuh", "x": 300, "y": 680, "groesse": 240, "effekt": "zzz", "animation": "atmen" },
+        { "id": "schwein", "bild": "schwein", "x": 1000, "y": 690, "groesse": 180, "effekt": "zzz", "animation": "atmen" }
       ],
       "text": "Am Abend sind alle müde. Gute Nacht, Frieda, Berta und Paul!"
     }

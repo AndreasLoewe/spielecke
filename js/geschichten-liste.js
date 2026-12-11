@@ -18,10 +18,11 @@ function ladeGeschichten() {
 // Alle Sätze einer Geschichte in Lesereihenfolge (für die Aufnahmeseite).
 function geschichteSaetze(g) {
   var out = [g.titel];
+  function dazu(t) { if (t && out.indexOf(t) === -1) out.push(t); }
   g.seiten.forEach(function (s) {
-    [s.text, s.tippen && s.tippen.hinweis, s.tippen && s.tippen.danach].forEach(function (t) {
-      if (t && out.indexOf(t) === -1) out.push(t);
-    });
+    dazu(s.text);
+    (s.schritte || (s.tippen ? [s.tippen] : [])).forEach(function (t) { dazu(t.hinweis); dazu(t.danach); });
+    (s.figuren || []).forEach(function (f) { if (f.antippen) dazu(f.antippen.satz); });
   });
   if (g.ende && out.indexOf(g.ende) === -1) out.push(g.ende);
   return out;

@@ -35,8 +35,60 @@ var Sound = (function () {
     return b;
   }
 
+  // Ein Ton mit Tonhöhen-Verlauf, optional gefiltert und mit Vibrato (für Tier- und Fahrzeuggeräusche).
+  function klang(o) {
+    var c = ac(); if (!c || muted) return;
+    var t = c.currentTime + (o.start || 0), d = o.dur || 0.3;
+    var osc = c.createOscillator(), g = c.createGain(), ziel = g;
+    osc.type = o.type || 'sawtooth';
+    osc.frequency.setValueAtTime(o.f0, t);
+    if (o.fm) osc.frequency.linearRampToValueAtTime(o.fm, t + d * 0.4);
+    if (o.f1) osc.frequency.exponentialRampToValueAtTime(o.f1, t + d);
+    if (o.vib) {
+      var lfo = c.createOscillator(), lg = c.createGain();
+      lfo.frequency.value = o.vib; lg.gain.value = o.vibTiefe || 6;
+      lfo.connect(lg); lg.connect(osc.frequency); lfo.start(t); lfo.stop(t + d + 0.05);
+    }
+    if (o.filter) {
+      var f = c.createBiquadFilter(); f.type = o.filterTyp || 'lowpass'; f.frequency.value = o.filter; f.Q.value = o.q || 1;
+      osc.connect(f); f.connect(g);
+    } else osc.connect(g);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(o.vol || 0.3, t + (o.an || 0.03));
+    g.gain.setValueAtTime(o.vol || 0.3, t + d * 0.7);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    ziel.connect(master);
+    osc.start(t); osc.stop(t + d + 0.05);
+  }
+  function rauschen(start, dur, vol, f0, f1) {
+    var c = ac(); if (!c || muted) return;
+    var t = c.currentTime + start;
+    var s = c.createBufferSource(); s.buffer = noiseBuffer(c);
+    var f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    var g = c.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.05);
+  }
+
   return {
     unlock: function () { ac(); },
+    // Tier- und Fahrzeuggeräusche für die Geschichten (Namen wie im Editor).
+    muh: function () { klang({ f0: 150, fm: 135, f1: 105, dur: 1.3, vol: 0.35, filter: 700, vib: 5, vibTiefe: 4, an: 0.15 }); },
+    oink: function () { [0, 0.22].forEach(function (s) { klang({ type: 'square', f0: 330, f1: 210, start: s, dur: 0.16, vol: 0.2, filter: 1200, filterTyp: 'bandpass', q: 3 }); }); },
+    gackern: function () {
+      [0, 0.12, 0.24, 0.36].forEach(function (s, i) { klang({ type: 'triangle', f0: 750 + i * 40, f1: 620, start: s, dur: 0.08, vol: 0.25, filter: 2200 }); });
+      klang({ type: 'sawtooth', f0: 650, fm: 900, f1: 500, start: 0.5, dur: 0.4, vol: 0.18, filter: 1800 });
+    },
+    brumm: function () { klang({ f0: 55, f1: 70, dur: 1.6, vol: 0.3, filter: 320, vib: 18, vibTiefe: 8, an: 0.2 }); klang({ f0: 58, f1: 74, dur: 1.6, vol: 0.2, filter: 300, an: 0.2 }); },
+    platsch: function () { rauschen(0, 0.45, 0.5, 2500, 200); klang({ type: 'sine', f0: 300, f1: 90, dur: 0.25, vol: 0.3 }); },
+    wuff: function () { [0, 0.3].forEach(function (s) { klang({ type: 'sawtooth', f0: 260, f1: 150, start: s, dur: 0.16, vol: 0.3, filter: 900 }); }); },
+    miau: function () { klang({ type: 'triangle', f0: 480, fm: 820, f1: 420, dur: 0.7, vol: 0.28, filter: 2500, an: 0.08 }); },
+    quak: function () { [0, 0.28].forEach(function (s) { klang({ type: 'sawtooth', f0: 480, f1: 360, start: s, dur: 0.2, vol: 0.22, filter: 1100, filterTyp: 'bandpass', q: 4 }); }); },
+    tatue: function () { for (var i = 0; i < 4; i++) klang({ type: 'sawtooth', f0: i % 2 ? 585 : 440, start: i * 0.5, dur: 0.48, vol: 0.12, filter: 2500, an: 0.02 }); },
+    hupe: function () { klang({ type: 'square', f0: 400, dur: 0.35, vol: 0.15, filter: 2000 }); klang({ type: 'square', f0: 500, dur: 0.35, vol: 0.12, filter: 2000 }); },
+    glocke: function () { tone(880, 0, 1.2, 'sine', 0.3); tone(1320, 0, 0.9, 'sine', 0.15); tone(1760, 0.02, 0.6, 'sine', 0.08); },
+    zwitschern: function () { for (var i = 0; i < 5; i++) klang({ type: 'sine', f0: 2200 + (i % 2) * 500, f1: 3200, start: i * 0.11, dur: 0.07, vol: 0.15 }); },
+    wasser: function () { rauschen(0, 1.2, 0.25, 3000, 1200); },
+    plopp: function () { klang({ type: 'sine', f0: 600, f1: 1200, dur: 0.12, vol: 0.3 }); },
     context: function () { return ac(); },
     isMuted: function () { return muted; },
     tap: function () { tone(660, 0, 0.12, 'triangle', 0.3); },
