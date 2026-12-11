@@ -11,13 +11,15 @@ Tablet-App für unseren Sohn (4 Jahre) rund um Feuerwehr und Polizei. Alles geht
 | **Fahrzeug-Memory** | Zwei gleiche Karten finden, jede Karte sagt ihren Namen. Erst 4 Karten, dann 6, dann 8. |
 | **Drehleiter-Rettung** | Ein Tier sitzt im Hochhaus fest. Schritt für Schritt wie bei der Feuerwehr: Drehleiter zum gelben Platz schieben, beide Stützen runter, Leiter aufrichten, ausfahren, Tier antippen (springt in den Korb), Leiter einfahren. Ein gelber Pfeil zeigt immer, was dran ist. Erst 1 Tier, dann 2, dann 3 (dazwischen Stützen hoch und umparken). |
 | **Such-Einsatz** | Wimmelbild: „Wo ist der Teddy?“ oder „Finde drei Hunde!“. Falsch getippt sagt die Stimme, was es ist. Oben steht, was gesucht wird; Antippen der Leiste wiederholt den Auftrag. Wird mit mehr Dingen und mehr Suchaufgaben schwerer. |
+| **Sortier-Wache** | Feuerwehr-Sachen (Helm, Schlauch, Hydrant …) zur Feuerwache ziehen, Polizei-Sachen (Mütze, Kelle, Polizeiauto) zur Polizeiwache. Erst 4 Sachen, dann 6, dann 8. |
+| **Geschichten** | Bildergeschichten zum Mitmachen: Die Stimme erzählt, David tippt etwas an (es pulsiert), dann passiert etwas und der grüne Pfeil blättert weiter. Neue Geschichten sind Datendateien in `geschichten/` (siehe `geschichten/LIESMICH.md`). |
 
 Der orange Knopf oben links führt immer zurück zum Startbild.
 
 ## Technik
 
 - [Phaser 4](https://phaser.io) (`lib/phaser.min.js`, MIT-Lizenz), sonst reines HTML und JavaScript, kein Build-Werkzeug.
-- Alle Bilder sind SVG im Code (`js/assets.js`), Geräusche werden im Browser erzeugt (`js/audio.js`), Ansagen kommen aus eigenen Aufnahmen (`stimme/`, eingesprochen über `aufnahme.html`) oder, wo keine Aufnahme da ist, aus der Sprachausgabe des Tablets. Keine Werbung, keine Daten nach außen.
+- Alle Bilder sind SVG im Code (`js/assets.js`, `js/assets2.js`), eigene Bilder für Geschichten liegen in `geschichten/bilder/`, Geräusche werden im Browser erzeugt (`js/audio.js`), Ansagen kommen aus eigenen Aufnahmen (`stimme/`, eingesprochen über `aufnahme.html`) oder, wo keine Aufnahme da ist, aus der Sprachausgabe des Tablets. Keine Werbung, keine Daten nach außen.
 - PWA: `manifest.webmanifest` und `sw.js` machen die Seite installierbar (Startbildschirm, Vollbild, quer) und offline nutzbar.
 - Der Fortschritt (Schwierigkeit) liegt im Speicher des Tablets (`localStorage`).
 

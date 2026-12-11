@@ -1,0 +1,72 @@
+# Geschichten für die Spielecke
+
+Jede Geschichte ist eine eigene Datei in diesem Ordner, z. B. `bauernhof.json`. Damit sie im Spiel erscheint, steht ihr Dateiname in `index.json`:
+
+```json
+{ "geschichten": ["bauernhof.json", "feuerwehrfest.json"] }
+```
+
+Programmieren ist dafür nicht nötig. Nach dem Hochladen ist die Geschichte beim nächsten Öffnen mit Internet im Spiel. Ihre Sätze tauchen automatisch auf der Aufnahmeseite auf. Bis du sie eingesprochen hast, liest die Tablet-Stimme.
+
+## So entsteht eine Geschichte
+
+1. Andreas erzählt die Geschichte und schickt Claude den Text (oder die Audiodatei).
+2. Claude macht daraus Seiten: Hintergrund, Figuren, Satz, was David antippen soll und was dann passiert.
+3. Claude legt die Datei hier ab, trägt sie in `index.json` ein und öffnet einen PR.
+
+## Aufbau
+
+```json
+{
+  "titel": "Ein Tag auf dem Bauernhof",
+  "bild": "traktor",
+  "seiten": [
+    {
+      "hintergrund": "bauernhof",
+      "figuren": [
+        { "id": "huhn", "bild": "huhn", "x": 560, "y": 660, "groesse": 170, "kommt": "links", "animation": "wackeln" },
+        { "id": "ei", "bild": "ei", "x": 560, "y": 660, "groesse": 60, "versteckt": true }
+      ],
+      "text": "Das Huhn Frieda gackert ganz aufgeregt.",
+      "tippen": {
+        "figur": "huhn",
+        "hinweis": "Tippe auf das Huhn!",
+        "aktionen": [
+          { "figur": "huhn", "x": 760, "dauer": 900 },
+          { "figur": "ei", "zeigen": true, "warte": 900, "ton": "success" }
+        ],
+        "danach": "Ein Ei! Frieda hat ein Ei gelegt."
+      }
+    }
+  ],
+  "ende": "Ende!"
+}
+```
+
+**Geschichte:** `titel` (wird auch angesagt), `bild` (Bild auf der Auswahlkarte, ein gezeichnetes Bild), `seiten`, `ende` (Satz am Schluss).
+
+**Seite:**
+- `hintergrund`: `bauernhof`, `wiese`, `stadt`, `nacht`, `himmel` oder ein eigenes Bild `datei:hof.jpg` (liegt in `geschichten/bilder/`).
+- `figuren`: Liste der Figuren auf der Seite.
+- `text`: was erzählt wird.
+- `tippen` (kann fehlen, dann erscheint gleich der Weiter-Pfeil): `figur` (welche Figur David antippen soll, sie pulsiert), `hinweis` (Aufforderung), `aktionen` (was dann passiert), `danach` (Satz nach den Aktionen).
+
+**Figur:**
+- `id`: Name, auf den sich `tippen` und `aktionen` beziehen.
+- `bild`: gezeichnetes Bild (siehe unten) oder eigenes Bild `datei:oma.png` aus `geschichten/bilder/`.
+- `x`, `y`: Position. Die Seite ist 1280 × 720 groß, `x` ist die Mitte der Figur, `y` ihre Unterkante (Boden ≈ 660).
+- `groesse`: Breite in Pixeln.
+- `kommt`: `links`, `rechts`, `oben`, `unten`, `klein` (wie die Figur auftaucht).
+- `animation`: `wackeln`, `huepfen`, `schweben`, `pulsieren`, `drehen`, `fahren` (läuft die ganze Zeit).
+- `spiegeln`: `true` dreht die Figur um (schaut nach rechts statt links).
+- `versteckt`: `true`, erscheint erst durch eine Aktion `zeigen`.
+
+**Aktion:** `figur` plus beliebig viele davon: `x`, `y` (dorthin bewegen), `groesse` (neue Breite), `drehen` (Grad), `springen` (Anzahl Hüpfer), `zeigen`, `verstecken`, `spiegeln`, `dauer` (ms, Standard 1200), `warte` (ms bis zum Start), `ton` (`pop`, `success`, `tap`, `flip`, `wrong`).
+
+## Gezeichnete Bilder
+
+Bauernhof: `kuh`, `schwein`, `huhn`, `ei`, `traktor`, `scheune`, `sonne`, `wolke`, `heu`, `pfuetze`, `baeuerin`, `zaun`
+Feuerwehr und Polizei: `firetruck`, `police`, `heli`, `ladder`, `helmet`, `cap`, `cone`, `flame`, `house`, `tower`, `feuerwache`, `polizeiwache`, `hydrant`, `kelle`, `schlauch`
+Sonstiges: `cat`, `dog`, `duck`, `teddy`, `ball`, `balloon`, `bike`, `tree`, `star`, `buch`
+
+Neue Figuren zeichnet Claude in `js/assets2.js`. Eigene Bilder (Fotos, KI-Bilder, Davids Zeichnungen) als PNG oder JPG nach `geschichten/bilder/` legen, am besten mit durchsichtigem Hintergrund und höchstens 1000 Pixel breit.

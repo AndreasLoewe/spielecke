@@ -1,0 +1,105 @@
+{
+  "titel": "Ein Tag auf dem Bauernhof",
+  "bild": "traktor",
+  "seiten": [
+    {
+      "hintergrund": "bauernhof",
+      "figuren": [
+        { "id": "scheune", "bild": "scheune", "x": 900, "y": 600, "groesse": 380 },
+        { "id": "zaun", "bild": "zaun", "x": 330, "y": 640, "groesse": 420 },
+        { "id": "wolke", "bild": "wolke", "x": 760, "y": 170, "groesse": 220, "animation": "schweben" },
+        { "id": "sonne", "bild": "sonne", "x": 200, "y": 620, "groesse": 200 }
+      ],
+      "text": "Es ist noch ganz früh am Morgen auf dem Bauernhof. Alle schlafen noch.",
+      "tippen": {
+        "figur": "sonne",
+        "hinweis": "Tippe auf die Sonne, damit sie aufgeht!",
+        "aktionen": [ { "figur": "sonne", "y": 260, "dauer": 2000 } ],
+        "danach": "Guten Morgen, Sonne! Jetzt wird es hell und alle wachen auf."
+      }
+    },
+    {
+      "hintergrund": "bauernhof",
+      "figuren": [
+        { "id": "scheune", "bild": "scheune", "x": 1060, "y": 600, "groesse": 340 },
+        { "id": "sonne", "bild": "sonne", "x": 160, "y": 230, "groesse": 150, "animation": "pulsieren" },
+        { "id": "ei", "bild": "ei", "x": 560, "y": 660, "groesse": 60, "versteckt": true },
+        { "id": "huhn", "bild": "huhn", "x": 560, "y": 660, "groesse": 170, "kommt": "links", "animation": "wackeln" }
+      ],
+      "text": "Das Huhn Frieda gackert ganz aufgeregt. Was ist da wohl los?",
+      "tippen": {
+        "figur": "huhn",
+        "hinweis": "Tippe auf das Huhn!",
+        "aktionen": [
+          { "figur": "huhn", "springen": 2 },
+          { "figur": "huhn", "x": 760, "dauer": 900, "warte": 900 },
+          { "figur": "ei", "zeigen": true, "warte": 1300, "ton": "success" }
+        ],
+        "danach": "Ein Ei! Frieda hat ein Ei gelegt."
+      }
+    },
+    {
+      "hintergrund": "bauernhof",
+      "figuren": [
+        { "id": "zaun", "bild": "zaun", "x": 1000, "y": 640, "groesse": 420 },
+        { "id": "kuh", "bild": "kuh", "x": 780, "y": 660, "groesse": 320, "kommt": "rechts" },
+        { "id": "heu", "bild": "heu", "x": 230, "y": 660, "groesse": 180 }
+      ],
+      "text": "Die Kuh Berta hat großen Hunger. Muuuh!",
+      "tippen": {
+        "figur": "heu",
+        "hinweis": "Tippe auf das Heu und bring es zu Berta!",
+        "aktionen": [
+          { "figur": "heu", "x": 650, "dauer": 1400 },
+          { "figur": "heu", "groesse": 90, "dauer": 1200, "warte": 1600 },
+          { "figur": "kuh", "springen": 1, "warte": 2800 }
+        ],
+        "danach": "Mampf, mampf! Das schmeckt Berta aber gut."
+      }
+    },
+    {
+      "hintergrund": "bauernhof",
+      "figuren": [
+        { "id": "pfuetze", "bild": "pfuetze", "x": 820, "y": 690, "groesse": 360 },
+        { "id": "schwein", "bild": "schwein", "x": 330, "y": 660, "groesse": 260, "animation": "huepfen" }
+      ],
+      "text": "Das Schwein Paul sieht eine große Matschpfütze.",
+      "tippen": {
+        "figur": "schwein",
+        "hinweis": "Tippe auf Paul, dann springt er hinein!",
+        "aktionen": [
+          { "figur": "schwein", "x": 820, "y": 700, "dauer": 1000 },
+          { "figur": "schwein", "springen": 3, "warte": 1100, "ton": "pop" }
+        ],
+        "danach": "Platsch! Paul liebt Matsch."
+      }
+    },
+    {
+      "hintergrund": "bauernhof",
+      "figuren": [
+        { "id": "scheune", "bild": "scheune", "x": 190, "y": 600, "groesse": 330 },
+        { "id": "baeuerin", "bild": "baeuerin", "x": 470, "y": 670, "groesse": 110, "kommt": "unten" },
+        { "id": "traktor", "bild": "traktor", "x": 720, "y": 680, "groesse": 300 }
+      ],
+      "text": "Jetzt fährt die Bäuerin mit dem Traktor aufs Feld.",
+      "tippen": {
+        "figur": "traktor",
+        "hinweis": "Tippe auf den Traktor!",
+        "aktionen": [
+          { "figur": "baeuerin", "verstecken": true },
+          { "figur": "traktor", "springen": 1, "warte": 400 },
+          { "figur": "traktor", "x": 1500, "dauer": 2200, "warte": 900 }
+        ],
+        "danach": "Brumm, brumm! Und ab geht es aufs Feld."
+      }
+    },
+    {
+      "hintergrund": "nacht",
+      "figuren": [
+        { "id": "scheune", "bild": "scheune", "x": 640, "y": 620, "groesse": 400, "kommt": "klein" }
+      ],
+      "text": "Am Abend sind alle müde. Gute Nacht, Frieda, Berta und Paul!"
+    }
+  ],
+  "ende": "Das war ein schöner Tag auf dem Bauernhof. Ende!"
+}
