@@ -59,7 +59,7 @@
       <button class="haupt" id="zip" disabled>Neue Aufnahmen als ZIP herunterladen</button>
     </div>
     <div class="status" id="zipstatus"></div>
-    <p><label><input type="checkbox" id="nurOffen"> „Weiter“ springt zum nächsten Satz ohne Aufnahme</label></p>
+    <p><label><input type="checkbox" id="alleZeigen"> Auch fertige Sätze zeigen (die schon im Spiel sind)</label></p>
   </div>
 
   <div id="liste"></div>
@@ -77,13 +77,24 @@
 </main>
 <script src="js/audio.js"></script>
 <script src="js/saetze.js"></script>
+<script src="js/geschichten-liste.js"></script>
 <script>
 // Format der Aufnahmen: 'original' (so wie das Handy aufnimmt) oder 'wav' (spielt überall, Stille wird abgeschnitten).
 var FORMAT = 'original';
 
-var alle = [];
-SAETZE.forEach(function (g) { g.saetze.forEach(function (t) { alle.push({ gruppe: g.name, text: t, key: Clips.key(t) }); }); });
-var imSpiel = {}, neu = {}, pos = 0;
+var GRUPPEN = SAETZE.slice(), alle = [], imSpiel = {}, neu = {}, pos = 0, sicht = [];
+function katalog() {
+  alle = [];
+  GRUPPEN.forEach(function (g) { g.saetze.forEach(function (t) { alle.push({ gruppe: g.name, text: t, key: Clips.key(t) }); }); });
+}
+// Fertig = schon im Spiel und nicht neu aufgenommen. Fertige werden ausgeblendet (außer per Häkchen).
+function fertig(k) { return imSpiel[k] && !neu[k]; }
+function sichtBerechnen() {
+  var alleZ = $('alleZeigen').checked;
+  sicht = [];
+  alle.forEach(function (x, i) { if (alleZ || !fertig(x.key)) sicht.push(i); });
+  if (sicht.indexOf(pos) === -1) pos = sicht.length ? sicht[0] : 0;
+}
 
 // ---------- Speicher auf dem Handy (IndexedDB) ----------
 var db = new Promise(function (ok, fail) {
@@ -113,16 +124,17 @@ function alleLaden() {
 // ---------- Anzeige ----------
 var $ = function (id) { return document.getElementById(id); };
 function zeige() {
-  var s = alle[pos];
-  $('gruppe').textContent = s.gruppe + ' · Satz ' + (pos + 1) + ' von ' + alle.length;
-  $('satz').textContent = s.text;
-  var hat = neu[s.key] || imSpiel[s.key];
-  $('hoeren').disabled = !hat;
-  $('loeschen').disabled = !neu[s.key];
-  $('status').textContent = neu[s.key] ? '● Neu aufgenommen (noch nicht im Spiel)' : imSpiel[s.key] ? '✓ Schon im Spiel' : 'Noch keine Aufnahme';
+  var s = alle[pos], leer = !sicht.length;
+  ['rec', 'weiter', 'zurueck'].forEach(function (id) { $(id).disabled = leer; });
+  $('gruppe').textContent = leer ? '' : s.gruppe + ' · ' + (sicht.indexOf(pos) + 1) + ' von ' + sicht.length + (sicht.length < alle.length ? ' offenen Sätzen' : ' Sätzen');
+  $('satz').textContent = leer ? 'Alles eingesprochen! Neue Sätze erscheinen hier, sobald es neue Spiele oder Geschichten gibt.' : s.text;
+  if (leer) { $('hoeren').disabled = $('loeschen').disabled = true; }
+  var hat = !leer && (neu[s.key] || imSpiel[s.key]);
+  if (!leer) { $('hoeren').disabled = !hat; $('loeschen').disabled = !neu[s.key]; }
+  $('status').textContent = leer ? '' : neu[s.key] ? '● Neu aufgenommen (noch nicht im Spiel)' : imSpiel[s.key] ? '✓ Schon im Spiel' : 'Noch keine Aufnahme';
   var nNeu = Object.keys(neu).length, nSpiel = alle.filter(function (x) { return imSpiel[x.key]; }).length;
-  var fertig = alle.filter(function (x) { return neu[x.key] || imSpiel[x.key]; }).length;
-  $('stand').textContent = fertig + ' von ' + alle.length + ' Sätzen haben eine Aufnahme (' + nSpiel + ' im Spiel, ' + nNeu + ' neu)';
+  var fertigN = alle.filter(function (x) { return neu[x.key] || imSpiel[x.key]; }).length;
+  $('stand').textContent = fertigN + ' von ' + alle.length + ' Sätzen haben eine Aufnahme (' + nSpiel + ' im Spiel, ' + nNeu + ' neu)';
   $('zip').disabled = nNeu === 0;
   document.querySelectorAll('#liste li').forEach(function (li) {
     var k = li.dataset.key;
@@ -131,13 +143,13 @@ function zeige() {
   });
 }
 function listeBauen() {
+  sichtBerechnen();
   var html = '';
-  SAETZE.forEach(function (g) {
-    html += '<details><summary>' + g.name + ' (' + g.saetze.length + ')</summary><ul>';
-    g.saetze.forEach(function (t) {
-      var i = alle.findIndex(function (x) { return x.text === t && x.gruppe === g.name; });
-      html += '<li data-i="' + i + '" data-key="' + alle[i].key + '"><span class="m"></span><span></span></li>';
-    });
+  GRUPPEN.forEach(function (g) {
+    var idx = sicht.filter(function (i) { return alle[i].gruppe === g.name; });
+    if (!idx.length) return;
+    html += '<details><summary>' + g.name + ' (' + idx.length + ')</summary><ul>';
+    idx.forEach(function (i) { html += '<li data-i="' + i + '" data-key="' + alle[i].key + '"><span class="m"></span><span></span></li>'; });
     html += '</ul></details>';
   });
   $('liste').innerHTML = html;
@@ -204,12 +216,14 @@ $('loeschen').onclick = function () {
   var k = alle[pos].key;
   speicher('readwrite', function (o) { return o.delete(k); }).then(function () { delete neu[k]; zeige(); });
 };
-$('weiter').onclick = function () {
-  var n = pos;
-  do { n = (n + 1) % alle.length; } while ($('nurOffen').checked && n !== pos && (neu[alle[n].key] || imSpiel[alle[n].key]));
-  pos = n; zeige();
-};
-$('zurueck').onclick = function () { pos = (pos - 1 + alle.length) % alle.length; zeige(); };
+function schritt(d) {
+  if (!sicht.length) return;
+  var j = sicht.indexOf(pos);
+  pos = sicht[(j + d + sicht.length) % sicht.length]; zeige();
+}
+$('weiter').onclick = function () { schritt(1); };
+$('zurueck').onclick = function () { schritt(-1); };
+$('alleZeigen').onchange = function () { listeBauen(); zeige(); };
 
 // ---------- WAV (mono, 22 kHz, Stille am Anfang und Ende abgeschnitten) ----------
 function alsWav(blob) {
@@ -279,9 +293,13 @@ $('zip').onclick = function () {
 };
 
 // ---------- Start ----------
-listeBauen();
-fetch('stimme/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
-  .then(function (j) { imSpiel = (j && j.dateien) || {}; return alleLaden(); })
+katalog();
+ladeGeschichten().then(function (gs) {
+  gs.forEach(function (g) { GRUPPEN.push({ name: 'Geschichte: ' + g.titel, saetze: geschichteSaetze(g) }); });
+  katalog();
+  return fetch('stimme/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+  .then(function (j) { imSpiel = (j && j.dateien) || {}; return alleLaden(); });
+})
   .then(function (n) {
     neu = n || {};
     // Schon hochgeladene Aufnahmen (gleiche Datei im Spiel) nicht mehr als neu führen.
@@ -291,8 +309,8 @@ fetch('stimme/index.json', { cache: 'no-cache' }).then(function (r) { return r.o
       }).catch(function () {});
     }));
   })
-  .then(function () { zeige(); })
-  .catch(function () { zeige(); });
+  .then(function () { listeBauen(); zeige(); })
+  .catch(function () { listeBauen(); zeige(); });
 </script>
 </body>
 </html>
