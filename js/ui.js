@@ -105,8 +105,11 @@ var GAMES = [
   { scene: 'Puzzle', name: 'Puzzle', icon: 'puzzle', color: 0x43a047 },
   { scene: 'Memory', name: 'Fahrzeug-Memory', icon: 'cards', color: 0x8e24aa },
   { scene: 'Ladder', name: 'Drehleiter-Rettung', icon: 'ladder', color: 0xc62828 },
-  { scene: 'Search', name: 'Such-Einsatz', icon: 'teddy', color: 0x00897b }
+  { scene: 'Search', name: 'Such-Einsatz', icon: 'teddy', color: 0x00897b },
+  { scene: 'Sort', name: 'Sortier-Wache', icon: 'feuerwache', color: 0x5e35b1 },
+  { scene: 'Stories', name: 'Geschichten', icon: 'buch', color: 0x3949ab }
 ];
+// Neues Spiel: Szene in einer eigenen js-Datei, hier eintragen, in index.html, main.js und sw.js ergänzen.
 
 class MenuScene extends Phaser.Scene {
   constructor() { super('Menu'); }
@@ -118,9 +121,11 @@ class MenuScene extends Phaser.Scene {
     this.add.image(120, H - 62, 'firetruck').setDisplaySize(180, 98);
     this.add.image(W - 120, H - 58, 'police').setDisplaySize(180, 90).setFlipX(true);
 
-    var pos = [[190, 265], [490, 265], [790, 265], [1090, 265], [340, 490], [640, 490], [940, 490]];
+    // Kacheln in zwei Reihen, so viele Spalten wie nötig.
+    var spalten = Math.ceil(GAMES.length / 2), kw = Math.min(270, Math.floor(1180 / spalten) - 20), sk = kw / 270;
     GAMES.forEach(function (g, i) {
-      var x = pos[i][0], y = pos[i][1];
+      var reihe = i < spalten ? 0 : 1, n = reihe ? GAMES.length - spalten : spalten, sp = reihe ? i - spalten : i;
+      var x = W / 2 + (sp - (n - 1) / 2) * (kw + 20), y = reihe ? 490 : 265;
       var c = scene.add.container(x, y);
       var bg = scene.add.graphics();
       bg.fillStyle(0x000000, 0.2).fillRoundedRect(-135, -92, 270, 190, 30);
@@ -133,10 +138,11 @@ class MenuScene extends Phaser.Scene {
       c.add(icon);
       c.add(scene.add.text(0, 56, g.name, { fontFamily: FONT, fontSize: '25px', color: '#fff', fontStyle: 'bold' }).setOrigin(0.5));
       c.setSize(270, 190).setInteractive({ useHandCursor: true });
+      c.setScale(sk);
       c.on('pointerdown', function () {
         Sound.unlock(); Sound.tap();
         Voice.say(g.name);
-        scene.tweens.add({ targets: c, scale: 0.9, duration: 90, yoyo: true, onComplete: function () { scene.scene.start(g.scene); } });
+        scene.tweens.add({ targets: c, scale: sk * 0.9, duration: 90, yoyo: true, onComplete: function () { scene.scene.start(g.scene); } });
       });
       scene.tweens.add({ targets: icon, y: -32, duration: 900 + i * 120, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     });

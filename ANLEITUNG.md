@@ -33,7 +33,13 @@ Die Spiele sagen an, was zu tun ist. Gibt es für einen Satz eine eigene Aufnahm
 4. Hochladen: ZIP entpacken und auf GitHub im Repository **spielecke** → **Add file → Upload files** den Ordner `stimme` hineinziehen → **Commit changes**. Oder die ZIP-Datei Claude geben.
 5. Nach ein bis zwei Minuten sind die Aufnahmen im Spiel. Das Tablet holt sie beim nächsten Öffnen mit Internet und hat sie danach auch offline. `VERSION` in `sw.js` muss dafür nicht geändert werden.
 
-Die Liste aller Sätze steht in `js/saetze.js`. Kommt im Spiel eine neue Ansage dazu, dort ergänzen, sonst taucht sie auf der Aufnahmeseite nicht auf.
+Die Aufnahmeseite zeigt nur Sätze, die noch keine Aufnahme im Spiel haben. Kommen neue Spiele oder Geschichten dazu, erscheinen deren Sätze dort von selbst. Mit dem Häkchen „Auch fertige Sätze zeigen“ lassen sich alte Aufnahmen anhören und neu einsprechen.
+
+Die Sätze der Spiele stehen in `js/saetze.js`, die der Geschichten werden aus den Geschichten-Dateien gelesen.
+
+### Neue Geschichten
+
+Siehe `geschichten/LIESMICH.md`. Kurz: Geschichte erzählen, Text oder Audiodatei an Claude geben, Claude baut daraus die Datei für das Geschichten-Spiel.
 
 ## 4. Änderungen
 

@@ -9,7 +9,9 @@ var SAETZE = [
    "Puzzle",
    "Fahrzeug-Memory",
    "Drehleiter-Rettung",
-   "Such-Einsatz"
+   "Such-Einsatz",
+   "Sortier-Wache",
+   "Geschichten"
   ]
  },
  {
@@ -274,6 +276,32 @@ var SAETZE = [
    "Das ist ein Hubschrauber.",
    "Gefunden! Super Polizei-Arbeit!",
    "Alle gefunden! Super Polizei-Arbeit!"
+  ]
+ },
+ {
+  "name": "Sortier-Wache",
+  "saetze": [
+   "Sortier-Wache! Bring die Feuerwehr-Sachen zur Feuerwache und die Polizei-Sachen zur Polizeiwache.",
+   "Neue Sachen! Wohin gehören sie?",
+   "Feuerwehrhelm",
+   "Feuerwehrauto",
+   "Drehleiter",
+   "Hydrant",
+   "Schlauch",
+   "Polizeimütze",
+   "Polizeiauto",
+   "Polizeikelle",
+   "Richtig! Das gehört zur Feuerwehr.",
+   "Richtig! Das gehört zur Polizei.",
+   "Hmm, gehört das wirklich dahin? Versuch es nochmal.",
+   "Super sortiert! Alles ist an der richtigen Wache."
+  ]
+ },
+ {
+  "name": "Geschichten",
+  "saetze": [
+   "Welche Geschichte möchtest du hören?",
+   "Ende!"
   ]
  }
 ];
