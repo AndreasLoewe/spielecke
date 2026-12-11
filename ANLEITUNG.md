@@ -39,7 +39,7 @@ Die Sätze der Spiele stehen in `js/saetze.js`, die der Geschichten werden aus d
 
 ### Neue Geschichten
 
-Siehe `geschichten/LIESMICH.md`. Kurz: Geschichte erzählen, Text oder Audiodatei an Claude geben, Claude baut daraus die Datei für das Geschichten-Spiel.
+Siehe `geschichten/LIESMICH.md`. Kurz: Geschichte erzählen, Text und Audiodatei an Claude geben, Claude baut daraus die Datei für das Geschichten-Spiel. Szenen selbst bearbeiten geht im Geschichten-Editor: **https://andreasloewe.github.io/spielecke/editor.html**.
 
 ## 4. Änderungen
 

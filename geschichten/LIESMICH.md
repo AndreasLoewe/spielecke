@@ -8,6 +8,17 @@ Jede Geschichte ist eine eigene Datei in diesem Ordner, z. B. `bauernhof.json`. 
 
 Programmieren ist dafür nicht nötig. Nach dem Hochladen ist die Geschichte beim nächsten Öffnen mit Internet im Spiel. Ihre Sätze tauchen automatisch auf der Aufnahmeseite auf. Bis du sie eingesprochen hast, liest die Tablet-Stimme.
 
+## Geschichten-Editor
+
+Am bequemsten geht das Bearbeiten im Editor: **https://andreasloewe.github.io/spielecke/editor.html** (am besten am Laptop oder Tablet, nicht im Spiel verlinkt).
+
+- Oben die Geschichte wählen oder **+ Neue Geschichte**. Unter der Vorschau die Seiten wechseln, hinzufügen, kopieren, verschieben, löschen.
+- Figuren in der Vorschau mit Finger oder Maus verschieben. Antippen wählt eine Figur aus, rechts Größe, Auftritt, Animation, gespiegelt, versteckt einstellen. **Eigenes Bild …** nimmt ein Foto oder eine Zeichnung vom Gerät.
+- **Aufgabe für David:** welche Figur er antippen soll, die Aufforderung und der Satz danach.
+- **Was passiert dann?** Aktionen nacheinander: bewegen (das gelbe Geisterbild an die Zielstelle ziehen), erscheinen, verschwinden, hüpfen, drehen, größer/kleiner, Ton, mit Wartezeit und Dauer.
+- **▶ Seite** spielt die aktuelle Seite so ab, wie David sie sieht, **▶ Ganze Geschichte** von vorn. Der Haus-Knopf führt zurück in den Editor.
+- Alles wird automatisch im Browser gespeichert (Entwurf). Ins Spiel kommt es über **ZIP herunterladen**: Die ZIP enthält den Ordner `geschichten` mit der Geschichte, der aktualisierten `index.json` und eigenen Bildern. Entpacken und im Repository **spielecke** hochladen oder Claude geben.
+
 ## So entsteht eine Geschichte
 
 1. Andreas erzählt die Geschichte und schickt Claude den Text (oder die Audiodatei).

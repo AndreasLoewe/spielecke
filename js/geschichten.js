@@ -97,7 +97,7 @@ class StoriesScene extends Phaser.Scene {
 // ---------- Eine Geschichte abspielen ----------
 class StoryScene extends Phaser.Scene {
   constructor() { super('Story'); }
-  init(data) { this.g = data.g; }
+  init(data) { this.g = data.g; this.startSeite = data.seite || 0; this.zurueck = data.zurueck || 'Stories'; }
   preload() {
     var scene = this, dateien = {};
     function merke(n) { if (n && n.indexOf('datei:') === 0) dateien[n.slice(6)] = true; }
@@ -112,10 +112,10 @@ class StoryScene extends Phaser.Scene {
   create() {
     var scene = this;
     this.ebene = null;
-    var home = roundButton(this, 64, 64, 46, 0xef6c00, 'home', function () { Sound.stopAll(); scene.scene.start('Stories'); });
+    var home = roundButton(this, 64, 64, 46, 0xef6c00, 'home', function () { Sound.stopAll(); scene.scene.start(scene.zurueck); });
     home.setDepth(120);
     this.events.once('shutdown', function () { Voice.stop(); });
-    this.zeigeSeite(0);
+    this.zeigeSeite(Math.min(this.startSeite, this.g.seiten.length - 1));
   }
 
   zeigeSeite(nr) {
