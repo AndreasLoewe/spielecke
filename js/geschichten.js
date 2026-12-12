@@ -98,7 +98,7 @@ class StoriesScene extends Phaser.Scene {
 var G_ANIMATIONEN = { '': 'keine', wackeln: 'wackeln', huepfen: 'hüpfen', schweben: 'schweben', pulsieren: 'pulsieren', atmen: 'atmen', picken: 'picken', drehen: 'drehen', fahren: 'fahren (rütteln)', laufen: 'auf der Stelle laufen' };
 var G_KOMMT = { '': 'ist schon da', links: 'von links', rechts: 'von rechts', oben: 'fällt von oben', unten: 'kommt von unten', klein: 'wächst' };
 var G_TOENE = { '': 'kein', muh: 'Muh', oink: 'Oink', gackern: 'Gackern', wuff: 'Wuff', miau: 'Miau', quak: 'Quak', zwitschern: 'Zwitschern',
-  brumm: 'Motor brummt', tatue: 'Tatütata', hupe: 'Hupe', platsch: 'Platsch', wasser: 'Wasser', glocke: 'Glocke', plopp: 'Plopp', pop: 'Klick-Plopp',
+  brumm: 'Motor brummt', tatue: 'Tatütata', hupe: 'Hupe', platsch: 'Platsch', wasser: 'Wasser', knistern: 'Feuer knistert', glocke: 'Glocke', plopp: 'Plopp', pop: 'Klick-Plopp',
   success: 'Jubel', tap: 'Klick', flip: 'Ping', wrong: 'Oh-oh' };
 var G_WETTER = { '': 'kein', regen: 'Regen', schnee: 'Schnee', blaetter: 'Blätter', sterne: 'funkelnde Sterne', seifenblasen: 'Seifenblasen' };
 var G_DAUEREFFEKT = { '': 'keiner', rauch: 'Rauch', funkeln: 'Funkeln', zzz: 'schläft (Zzz)', herzen: 'Herzen', noten: 'singt (Noten)' };

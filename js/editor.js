@@ -7,6 +7,7 @@ var BILD_NAMEN = {
   firetruck: 'Feuerwehrauto', police: 'Polizeiauto', heli: 'Hubschrauber', ladder: 'Drehleiter', helmet: 'Feuerwehrhelm',
   cap: 'Polizeimütze', cone: 'Hütchen', flame: 'Feuer', house: 'Haus', tower: 'Hochhaus', feuerwache: 'Feuerwache',
   polizeiwache: 'Polizeiwache', hydrant: 'Hydrant', kelle: 'Polizeikelle', schlauch: 'Schlauch',
+  junge_blond: 'Junge (blond)', junge_schwarz: 'Junge (schwarzhaarig)', hund_narben: 'Hund mit Narben', feuerstelle: 'Feuerstelle',
   cat: 'Katze', dog: 'Hund', duck: 'Ente', teddy: 'Teddy', ball: 'Ball', balloon: 'Luftballon', bike: 'Fahrrad',
   tree: 'Baum', star: 'Stern', blanket: 'Decke'
 };
