@@ -63,7 +63,7 @@ Am bequemsten geht das Bearbeiten im Editor: **https://andreasloewe.github.io/sp
 **Geschichte:** `titel` (wird auch angesagt), `bild` (Bild auf der Auswahlkarte, ein gezeichnetes Bild), `seiten`, `ende` (Satz am Schluss).
 
 **Seite:**
-- `hintergrund`: `bauernhof`, `wiese`, `stadt`, `nacht`, `himmel` oder ein eigenes Bild `datei:hof.jpg` (liegt in `geschichten/bilder/`).
+- `hintergrund`: `bauernhof`, `wiese`, `stadt`, `nacht`, `himmel`, `dorf`, `lichtung` oder ein eigenes Bild `datei:hof.jpg` (liegt in `geschichten/bilder/`).
 - `figuren`: Liste der Figuren auf der Seite.
 - `text`: was erzählt wird.
 - `wetter` (kann fehlen): `regen`, `schnee`, `blaetter`, `sterne`, `seifenblasen`.
@@ -83,13 +83,14 @@ Am bequemsten geht das Bearbeiten im Editor: **https://andreasloewe.github.io/sp
 
 **Aktion:** `figur` plus beliebig viele davon: `x`, `y` (dorthin bewegen), `groesse` (neue Breite), `drehen` (Grad), `springen` (Anzahl Hüpfer), `zeigen`, `verstecken`, `spiegeln`, `laufen` (`true`: wippt beim Bewegen und schaut in Laufrichtung), `dauer` (ms, Standard 1200), `warte` (ms bis zum Start), `ton`, `effekt`, `kamera` (`heran` mit `zoom` z. B. 1.8, oder `zurueck`; am Seitenende zoomt sie immer zurück).
 
-**Töne:** `muh`, `oink`, `gackern`, `wuff`, `miau`, `quak`, `zwitschern`, `brumm`, `tatue`, `hupe`, `platsch`, `wasser`, `glocke`, `plopp`, `pop`, `success`, `tap`, `flip`, `wrong`.
+**Töne:** `muh`, `oink`, `gackern`, `wuff`, `miau`, `quak`, `zwitschern`, `knistern`, `brumm`, `tatue`, `hupe`, `platsch`, `wasser`, `glocke`, `plopp`, `pop`, `success`, `tap`, `flip`, `wrong`.
 
 **Effekte (einmalig):** `spritzer`, `wasser`, `funken`, `sterne`, `herzen`, `rauch`, `konfetti`.
 
 ## Gezeichnete Bilder
 
 Bauernhof: `kuh`, `schwein`, `huhn`, `ei`, `traktor`, `scheune`, `sonne`, `wolke`, `heu`, `pfuetze`, `baeuerin`, `zaun`
+Mittelalter: `junge_blond`, `junge_schwarz`, `hund_narben`, `feuerstelle` (Hintergründe `dorf` = Dorf im Tal mit Fluss, `lichtung` = Waldlichtung)
 Feuerwehr und Polizei: `firetruck`, `police`, `heli`, `ladder`, `helmet`, `cap`, `cone`, `flame`, `house`, `tower`, `feuerwache`, `polizeiwache`, `hydrant`, `kelle`, `schlauch`
 Sonstiges: `cat`, `dog`, `duck`, `teddy`, `ball`, `balloon`, `bike`, `tree`, `star`, `buch`
 

@@ -88,6 +88,7 @@ var Sound = (function () {
     glocke: function () { tone(880, 0, 1.2, 'sine', 0.3); tone(1320, 0, 0.9, 'sine', 0.15); tone(1760, 0.02, 0.6, 'sine', 0.08); },
     zwitschern: function () { for (var i = 0; i < 5; i++) klang({ type: 'sine', f0: 2200 + (i % 2) * 500, f1: 3200, start: i * 0.11, dur: 0.07, vol: 0.15 }); },
     wasser: function () { rauschen(0, 1.2, 0.25, 3000, 1200); },
+    knistern: function () { for (var i = 0; i < 9; i++) rauschen(i * 0.09 + Math.random() * 0.05, 0.03 + Math.random() * 0.03, 0.35, 4000, 1500); rauschen(0, 0.9, 0.08, 900, 500); },
     plopp: function () { klang({ type: 'sine', f0: 600, f1: 1200, dur: 0.12, vol: 0.3 }); },
     context: function () { return ac(); },
     isMuted: function () { return muted; },
