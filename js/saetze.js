@@ -303,5 +303,12 @@ var SAETZE = [
    "Welche Geschichte möchtest du hören?",
    "Ende!"
   ]
+ },
+ {
+  "name": "Spielzeit",
+  "saetze": [
+   "Noch fünf Minuten, dann macht die Spielecke Pause.",
+   "Genug gespielt für heute! Die Feuerwehr macht jetzt Pause. Bis morgen!"
+  ]
  }
 ];

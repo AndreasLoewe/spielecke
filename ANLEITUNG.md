@@ -41,6 +41,12 @@ Die Sätze der Spiele stehen in `js/saetze.js`, die der Geschichten werden aus d
 
 Siehe `geschichten/LIESMICH.md`. Kurz: Geschichte erzählen, Text und Audiodatei an Claude geben, Claude baut daraus die Datei für das Geschichten-Spiel. Szenen selbst bearbeiten geht im Geschichten-Editor: **https://andreasloewe.github.io/spielecke/editor.html**.
 
+## Spielzeit begrenzen
+
+Die Spielecke erlaubt standardmäßig **30 Minuten pro Tag**. Gezählt wird nur, solange sie offen und sichtbar ist. Fünf Minuten vor Schluss kommt eine Ansage, danach zeigt sie ein Pausenbild („Genug gespielt für heute!“) bis zum nächsten Tag.
+
+Einstellen: im Startmenü unten rechts auf das **Zahnrad** tippen und die Rechenaufgabe lösen. Dort lassen sich die Minuten pro Tag ändern (5 bis 120), die Begrenzung ausschalten, heute 10 Minuten dazugeben oder die heutige Zeit auf 0 setzen. Das Zahnrad ist auch auf dem Pausenbild. Die Einstellung gilt pro Gerät (im Browser des Tablets gespeichert).
+
 ## 4. Änderungen
 
 Neue Fassung: Dateien im Repository **spielecke** ersetzen und in `sw.js` die Zeile `VERSION` hochzählen (z. B. `spielecke-2`). Das Tablet holt sich die neue Fassung beim nächsten Öffnen mit Internet, spätestens beim zweiten Start.
