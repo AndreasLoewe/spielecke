@@ -63,7 +63,7 @@ Am bequemsten geht das Bearbeiten im Editor: **https://andreasloewe.github.io/sp
 **Geschichte:** `titel` (wird auch angesagt), `bild` (Bild auf der Auswahlkarte, ein gezeichnetes Bild), `seiten`, `ende` (Satz am Schluss).
 
 **Seite:**
-- `hintergrund`: `bauernhof`, `wiese`, `stadt`, `nacht`, `himmel`, `dorf`, `lichtung` oder ein eigenes Bild `datei:hof.jpg` (liegt in `geschichten/bilder/`).
+- `hintergrund`: `bauernhof`, `wiese`, `stadt`, `nacht`, `himmel`, `dorf`, `lichtung`, `fluss` oder ein eigenes Bild `datei:hof.jpg` (liegt in `geschichten/bilder/`).
 - `figuren`: Liste der Figuren auf der Seite.
 - `text`: was erzählt wird.
 - `wetter` (kann fehlen): `regen`, `schnee`, `blaetter`, `sterne`, `seifenblasen`.
@@ -91,6 +91,7 @@ Am bequemsten geht das Bearbeiten im Editor: **https://andreasloewe.github.io/sp
 
 Bauernhof: `kuh`, `schwein`, `huhn`, `ei`, `traktor`, `scheune`, `sonne`, `wolke`, `heu`, `pfuetze`, `baeuerin`, `zaun`
 Mittelalter: `junge_blond`, `junge_schwarz`, `hund_narben`, `feuerstelle` (Hintergründe `dorf` = Dorf im Tal mit Fluss, `lichtung` = Waldlichtung)
+Echse Illy: `echse`, `maus`, `fisch` (bunt gestreift), `apfel`, `banane`, `decke_picknick` (Hintergrund `fluss` = ruhiges Flussufer mit Wiese)
 Feuerwehr und Polizei: `firetruck`, `police`, `heli`, `ladder`, `helmet`, `cap`, `cone`, `flame`, `house`, `tower`, `feuerwache`, `polizeiwache`, `hydrant`, `kelle`, `schlauch`
 Sonstiges: `cat`, `dog`, `duck`, `teddy`, `ball`, `balloon`, `bike`, `tree`, `star`, `buch`
 

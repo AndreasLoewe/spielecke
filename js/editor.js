@@ -9,7 +9,8 @@ var BILD_NAMEN = {
   polizeiwache: 'Polizeiwache', hydrant: 'Hydrant', kelle: 'Polizeikelle', schlauch: 'Schlauch',
   junge_blond: 'Junge (blond)', junge_schwarz: 'Junge (schwarzhaarig)', hund_narben: 'Hund mit Narben', feuerstelle: 'Feuerstelle',
   cat: 'Katze', dog: 'Hund', duck: 'Ente', teddy: 'Teddy', ball: 'Ball', balloon: 'Luftballon', bike: 'Fahrrad',
-  tree: 'Baum', star: 'Stern', blanket: 'Decke'
+  tree: 'Baum', star: 'Stern', blanket: 'Decke',
+  echse: 'Echse Illy', maus: 'Maus', fisch: 'Fisch (bunt)', apfel: 'Apfel', banane: 'Banane', decke_picknick: 'Picknickdecke'
 };
 var KOMMT = G_KOMMT, ANIMATIONEN = G_ANIMATIONEN, TOENE = G_TOENE;
 
