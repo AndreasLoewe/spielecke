@@ -1,0 +1,644 @@
+{
+ "titel": "Illy, die Echse",
+ "bild": "echse",
+ "seiten": [
+  {
+   "hintergrund": "dorf",
+   "figuren": [
+    {
+     "id": "illy",
+     "bild": "echse",
+     "x": 640,
+     "y": 650,
+     "groesse": 340,
+     "animation": "atmen",
+     "antippen": {
+      "bewegung": "springen",
+      "satz": "Ich bin Illy!"
+     },
+     "kommt": "links"
+    }
+   ],
+   "text": "Es war einmal vor langer Zeit. Eine kleine Echse, die hieß Illy, war eine ganz gemütliche Echse.",
+   "schritte": [
+    {
+     "figur": "illy",
+     "hinweis": "Tippe auf Illy!",
+     "aktionen": [
+      {
+       "figur": "illy",
+       "springen": 2,
+       "effekt": "funken",
+       "ton": "plopp"
+      }
+     ],
+     "danach": "Hallo, ich bin Illy!"
+    }
+   ]
+  },
+  {
+   "hintergrund": "dorf",
+   "figuren": [
+    {
+     "id": "illy",
+     "bild": "echse",
+     "x": 640,
+     "y": 650,
+     "groesse": 340,
+     "animation": "atmen",
+     "antippen": {
+      "bewegung": "springen",
+      "satz": "Ich bin Illy!"
+     }
+    }
+   ],
+   "text": "Sie hatte rote Schuppen, Stacheln und ein breites Grinsen.",
+   "schritte": [
+    {
+     "figur": "illy",
+     "hinweis": "Tippe auf Illy, dann siehst du sie genau!",
+     "aktionen": [
+      {
+       "figur": "illy",
+       "kamera": "heran",
+       "zoom": 1.8,
+       "dauer": 1200
+      }
+     ],
+     "danach": "Rote Schuppen, rote Stacheln und ein breites Grinsen!"
+    }
+   ]
+  },
+  {
+   "hintergrund": "dorf",
+   "figuren": [
+    {
+     "id": "illy",
+     "bild": "echse",
+     "x": 640,
+     "y": 650,
+     "groesse": 340,
+     "animation": "atmen",
+     "antippen": {
+      "bewegung": "springen",
+      "satz": "Ich bin Illy!",
+      "effekt": "herzen"
+     }
+    }
+   ],
+   "text": "Und sie war immer bestens gelaunt. Heute hatte sie eine Überraschung. Sie wollte nämlich etwas unten am Fluss sammeln."
+  },
+  {
+   "hintergrund": "dorf",
+   "figuren": [
+    {
+     "id": "illy",
+     "bild": "echse",
+     "x": 230,
+     "y": 650,
+     "groesse": 300,
+     "animation": "atmen",
+     "antippen": {
+      "bewegung": "springen",
+      "satz": "Ich bin Illy!"
+     }
+    },
+    {
+     "id": "apfel",
+     "bild": "apfel",
+     "x": 640,
+     "y": 650,
+     "groesse": 85,
+     "antippen": {
+      "satz": "Lecker!"
+     },
+     "kommt": "oben"
+    },
+    {
+     "id": "banane",
+     "bild": "banane",
+     "x": 880,
+     "y": 650,
+     "groesse": 140,
+     "antippen": {
+      "satz": "Lecker!"
+     },
+     "kommt": "oben"
+    }
+   ],
+   "text": "Bananen, Äpfel und alles, was lecker ist.",
+   "schritte": [
+    {
+     "figur": "apfel",
+     "hinweis": "Tippe auf den Apfel!",
+     "aktionen": [
+      {
+       "figur": "apfel",
+       "springen": 2,
+       "effekt": "sterne",
+       "ton": "plopp"
+      }
+     ],
+     "danach": "Ein roter Apfel!"
+    },
+    {
+     "figur": "banane",
+     "hinweis": "Tippe auf die Banane!",
+     "aktionen": [
+      {
+       "figur": "banane",
+       "springen": 2,
+       "effekt": "sterne",
+       "ton": "plopp"
+      }
+     ],
+     "danach": "Und eine gelbe Banane!"
+    }
+   ]
+  },
+  {
+   "hintergrund": "wiese",
+   "figuren": [
+    {
+     "id": "illy",
+     "bild": "echse",
+     "x": 260,
+     "y": 650,
+     "groesse": 340,
+     "animation": "atmen",
+     "antippen": {
+      "bewegung": "springen",
+      "satz": "Ich bin Illy!"
+     },
+     "kommt": "links"
+    },
+    {
+     "id": "maus",
+     "bild": "maus",
+     "x": 1000,
+     "y": 650,
+     "groesse": 150,
+     "antippen": {
+      "bewegung": "springen",
+      "ton": "pop"
+     },
+     "versteckt": true
+    }
+   ],
+   "text": "Also lief sie los. Auf dem Weg dorthin traf sie die Maus.",
+   "schritte": [
+    {
+     "figur": "illy",
+     "hinweis": "Tippe auf Illy!",
+     "aktionen": [
+      {
+       "figur": "illy",
+       "x": 760,
+       "dauer": 1800,
+       "laufen": true
+      },
+      {
+       "figur": "maus",
+       "zeigen": true,
+       "warte": 1500,
+       "effekt": "sterne",
+       "ton": "pop"
+      }
+     ],
+     "danach": "Da ist die Maus!"
+    }
+   ]
+  },
+  {
+   "hintergrund": "wiese",
+   "figuren": [
+    {
+     "id": "illy",
+     "bild": "echse",
+     "x": 500,
+     "y": 650,
+     "groesse": 340,
+     "animation": "atmen",
+     "antippen": {
+      "bewegung": "springen",
+      "satz": "Ich bin Illy!"
+     }
+    },
+    {
+     "id": "maus",
+     "bild": "maus",
+     "x": 780,
+     "y": 650,
+     "groesse": 150,
+     "antippen": {
+      "bewegung": "springen",
+      "ton": "pop"
+     }
+    }
+   ],
+   "text": "Die Maus war sehr ruhig und hatte sich überlegt, dass sie vielleicht mitkommen möchte.",
+   "schritte": [
+    {
+     "figur": "maus",
+     "hinweis": "Tippe auf die Maus!",
+     "aktionen": [
+      {
+       "figur": "maus",
+       "springen": 2,
+       "ton": "pop",
+       "kamera": "heran",
+       "zoom": 1.6,
+       "dauer": 1000
+      }
+     ],
+     "danach": "Die Maus kommt mit!"
+    }
+   ]
+  },
+  {
+   "hintergrund": "fluss",
+   "figuren": [
+    {
+     "id": "illy",
+     "bild": "echse",
+     "x": 260,
+     "y": 650,
+     "groesse": 320,
+     "animation": "atmen",
+     "antippen": {
+      "bewegung": "springen",
+      "satz": "Ich bin Illy!"
+     }
+    },
+    {
+     "id": "maus",
+     "bild": "maus",
+     "x": 265,
+     "y": 503,
+     "groesse": 150,
+     "antippen": {
+      "bewegung": "springen",
+      "ton": "pop"
+     }
+    }
+   ],
+   "text": "Also nahm Illy die Maus huckepack, und zusammen liefen sie runter an den Fluss.",
+   "schritte": [
+    {
+     "figur": "illy",
+     "hinweis": "Tippe auf Illy!",
+     "aktionen": [
+      {
+       "figur": "illy",
+       "x": 780,
+       "dauer": 2200,
+       "laufen": true
+      },
+      {
+       "figur": "maus",
+       "x": 785,
+       "dauer": 2200,
+       "laufen": true
+      }
+     ],
+     "danach": "Geschafft! Da ist der Fluss."
+    }
+   ]
+  },
+  {
+   "hintergrund": "fluss",
+   "figuren": [
+    {
+     "id": "illy",
+     "bild": "echse",
+     "x": 330,
+     "y": 650,
+     "groesse": 320,
+     "animation": "atmen",
+     "antippen": {
+      "bewegung": "springen",
+      "satz": "Ich bin Illy!"
+     }
+    },
+    {
+     "id": "maus",
+     "bild": "maus",
+     "x": 340,
+     "y": 503,
+     "groesse": 150,
+     "antippen": {
+      "bewegung": "springen",
+      "ton": "pop"
+     }
+    },
+    {
+     "id": "apfel",
+     "bild": "apfel",
+     "x": 600,
+     "y": 650,
+     "groesse": 80,
+     "antippen": {
+      "satz": "Lecker!"
+     }
+    },
+    {
+     "id": "apfel2",
+     "bild": "apfel",
+     "x": 700,
+     "y": 650,
+     "groesse": 80,
+     "antippen": {
+      "satz": "Lecker!"
+     }
+    },
+    {
+     "id": "banane",
+     "bild": "banane",
+     "x": 830,
+     "y": 650,
+     "groesse": 130,
+     "antippen": {
+      "satz": "Lecker!"
+     }
+    },
+    {
+     "id": "fisch",
+     "bild": "fisch",
+     "x": 1040,
+     "y": 495,
+     "groesse": 200,
+     "animation": "schweben",
+     "antippen": {
+      "bewegung": "springen",
+      "ton": "platsch",
+      "effekt": "wasser"
+     },
+     "kommt": "unten"
+    }
+   ],
+   "text": "Unten am Fluss trafen sie den Fisch. Der Fisch schaute den beiden zu, wie sie die ganzen Früchte sammeln.",
+   "schritte": [
+    {
+     "figur": "fisch",
+     "hinweis": "Tippe auf den Fisch!",
+     "aktionen": [
+      {
+       "figur": "fisch",
+       "springen": 2,
+       "effekt": "spritzer",
+       "ton": "platsch"
+      }
+     ],
+     "danach": "Hallo, Fisch!"
+    }
+   ]
+  },
+  {
+   "hintergrund": "fluss",
+   "figuren": [
+    {
+     "id": "illy",
+     "bild": "echse",
+     "x": 300,
+     "y": 650,
+     "groesse": 320,
+     "animation": "atmen",
+     "antippen": {
+      "bewegung": "springen",
+      "satz": "Ich bin Illy!"
+     }
+    },
+    {
+     "id": "maus",
+     "bild": "maus",
+     "x": 480,
+     "y": 650,
+     "groesse": 140,
+     "antippen": {
+      "bewegung": "springen",
+      "ton": "pop"
+     }
+    },
+    {
+     "id": "apfel",
+     "bild": "apfel",
+     "x": 640,
+     "y": 650,
+     "groesse": 80,
+     "antippen": {
+      "satz": "Lecker!"
+     }
+    },
+    {
+     "id": "banane",
+     "bild": "banane",
+     "x": 780,
+     "y": 650,
+     "groesse": 130,
+     "antippen": {
+      "satz": "Lecker!"
+     }
+    },
+    {
+     "id": "fisch",
+     "bild": "fisch",
+     "x": 1040,
+     "y": 495,
+     "groesse": 200,
+     "animation": "schweben",
+     "antippen": {
+      "bewegung": "springen",
+      "ton": "platsch",
+      "effekt": "wasser"
+     }
+    }
+   ],
+   "text": "Und dann wollte er auch etwas essen. Also warfen Illy und die Maus ihm ein paar Früchte zu. Ein Apfel, eine Banane und trotzdem hatten alle noch genug zum Essen.",
+   "schritte": [
+    {
+     "figur": "apfel",
+     "hinweis": "Tippe auf den Apfel!",
+     "aktionen": [
+      {
+       "figur": "apfel",
+       "x": 1010,
+       "y": 470,
+       "dauer": 1200
+      },
+      {
+       "figur": "fisch",
+       "effekt": "spritzer",
+       "ton": "platsch",
+       "warte": 1200
+      },
+      {
+       "figur": "apfel",
+       "verstecken": true,
+       "warte": 1200
+      }
+     ],
+     "danach": "Platsch! Der Fisch fängt den Apfel."
+    },
+    {
+     "figur": "banane",
+     "hinweis": "Tippe auf die Banane!",
+     "aktionen": [
+      {
+       "figur": "banane",
+       "x": 1010,
+       "y": 470,
+       "dauer": 1200
+      },
+      {
+       "figur": "fisch",
+       "effekt": "spritzer",
+       "ton": "platsch",
+       "warte": 1200
+      },
+      {
+       "figur": "banane",
+       "verstecken": true,
+       "warte": 1200
+      }
+     ],
+     "danach": "Und die Banane auch. Es gibt genug für alle!"
+    }
+   ]
+  },
+  {
+   "hintergrund": "fluss",
+   "figuren": [
+    {
+     "id": "decke",
+     "bild": "decke_picknick",
+     "x": 640,
+     "y": 700,
+     "groesse": 520,
+     "antippen": {
+      "bewegung": "nichts",
+      "ton": "stumm"
+     }
+    },
+    {
+     "id": "illy",
+     "bild": "echse",
+     "x": 540,
+     "y": 668,
+     "groesse": 300,
+     "animation": "atmen",
+     "antippen": {
+      "bewegung": "springen",
+      "satz": "Ich bin Illy!"
+     }
+    },
+    {
+     "id": "maus",
+     "bild": "maus",
+     "x": 760,
+     "y": 668,
+     "groesse": 130,
+     "antippen": {
+      "bewegung": "springen",
+      "ton": "pop"
+     }
+    },
+    {
+     "id": "apfel",
+     "bild": "apfel",
+     "x": 660,
+     "y": 662,
+     "groesse": 70,
+     "antippen": {
+      "satz": "Lecker!"
+     }
+    },
+    {
+     "id": "banane",
+     "bild": "banane",
+     "x": 430,
+     "y": 664,
+     "groesse": 110,
+     "antippen": {
+      "satz": "Lecker!"
+     }
+    },
+    {
+     "id": "fisch",
+     "bild": "fisch",
+     "x": 1040,
+     "y": 495,
+     "groesse": 200,
+     "animation": "schweben",
+     "antippen": {
+      "bewegung": "springen",
+      "ton": "platsch",
+      "effekt": "wasser"
+     }
+    }
+   ],
+   "text": "Dann veranstalteten sie zusammen ein Picknick am Fluss. Das Picknick war schön und sie schlugen sich die Bäuche voll.",
+   "schritte": [
+    {
+     "figur": "illy",
+     "hinweis": "Tippe auf Illy!",
+     "aktionen": [
+      {
+       "figur": "illy",
+       "groesse": 350,
+       "dauer": 900,
+       "effekt": "herzen"
+      }
+     ],
+     "danach": "Mmh, lecker! Illys Bauch ist ganz voll."
+    }
+   ]
+  },
+  {
+   "hintergrund": "nacht",
+   "wetter": "sterne",
+   "figuren": [
+    {
+     "id": "illy",
+     "bild": "echse",
+     "x": 560,
+     "y": 650,
+     "groesse": 340,
+     "animation": "atmen",
+     "antippen": {
+      "bewegung": "springen",
+      "satz": "Ich bin Illy!"
+     },
+     "effekt": "zzz"
+    },
+    {
+     "id": "maus",
+     "bild": "maus",
+     "x": 800,
+     "y": 650,
+     "groesse": 150,
+     "antippen": {
+      "bewegung": "springen",
+      "ton": "pop"
+     },
+     "animation": "atmen",
+     "effekt": "zzz"
+    }
+   ],
+   "text": "So voll, dass sie dann endlich am Abend einschlafen konnten.",
+   "schritte": [
+    {
+     "figur": "illy",
+     "hinweis": "Tippe auf Illy!",
+     "aktionen": [
+      {
+       "figur": "illy",
+       "effekt": "herzen"
+      }
+     ],
+     "danach": "Schlaf gut, Illy!"
+    }
+   ]
+  }
+ ],
+ "ende": "Gute Nacht, Illy! Ende."
+}
